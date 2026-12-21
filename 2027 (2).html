@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 찬청 성경읽기</title>
+  <style>
+    :root {
+      --bg-outer: #EFEBE3;
+      --bg-app: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE8;
+      --border: #EAE2D6;
+      --sage: #2F5D46;
+      --sage-mid: #4A6B53;
+      --sage-dark: #234534;
+      --sage-light: #E9F2EC;
+      --amber: #C68B59;
+      --amber-light: #FAF0E6;
+      --slate: #3B5978;
+      --slate-light: #EDF2F7;
+      --ink: #2D2A26;
+      --ink-muted: #7B746B;
+      --sunday: #B86B5E;
+      --shadow-card: 0 4px 18px -2px rgba(45, 42, 38, 0.05);
+      --shadow-soft: 0 2px 8px rgba(45, 42, 38, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 모바일 세로 프레임 */
+    .app-frame {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      box-shadow: 0 0 40px rgba(45, 42, 38, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 86px;
+    }
+
+    /* 모드 안내 배지 */
+    .mode-banner {
+      background: #FFF6E9;
+      color: #8F5E34;
+      border-bottom: 1px solid #F0DFC5;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-banner.live {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border-bottom-color: rgba(47, 93, 70, 0.2);
+    }
+
+    .mode-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* 상단 고정 헤더 */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--sage);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(47, 93, 70, 0.25);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .header-group-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-group-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    /* 메인 콘텐츠 */
+    main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* 조 선택 알약 버튼 */
+    .group-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .group-pill {
+      padding: 10px 4px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+    }
+
+    .group-pill.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(47, 93, 70, 0.25);
+    }
+
+    .group-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* 날짜 선택기 */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .date-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .date-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .date-nav-btn:not(:disabled):active {
+      background: var(--border);
+      transform: scale(0.95);
+    }
+
+    .date-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .date-picker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .date-picker-btn:hover,
+    .date-picker-btn:active {
+      background: var(--bg-subtle);
+    }
+
+    .date-picker-btn.sunday-text {
+      color: var(--sunday);
+    }
+
+    .today-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid rgba(198, 139, 89, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .today-btn.is-active {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      border-color: var(--border);
+    }
+
+    /* 주일 안내 뱃지 */
+    .sunday-notice {
+      background: #FDF3F1;
+      border: 1px solid #F0D5CF;
+      color: var(--sunday);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 요약 카드 & 프로그레스 바 */
+    .summary-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .summary-count {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .summary-count span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .summary-rate {
+      text-align: right;
+    }
+
+    .summary-rate-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--sage);
+      line-height: 1;
+    }
+
+    .summary-rate-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 빠른 도구 바 */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--sage);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.15s;
+    }
+
+    .filter-chip.active {
+      background: #fff;
+      color: var(--sage-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .batch-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .batch-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+
+    .batch-btn.primary {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border-color: rgba(47, 93, 70, 0.25);
+    }
+
+    .batch-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 조원 체크리스트 */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.15s, background-color 0.15s, transform 0.12s;
+      cursor: pointer;
+    }
+
+    .member-row:active {
+      transform: scale(0.985);
+    }
+
+    .member-row.checked {
+      background: #FAFCFB;
+      border-color: rgba(47, 93, 70, 0.35);
+    }
+
+    .member-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .member-name-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .member-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .track-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .track-Light {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid rgba(198, 139, 89, 0.28);
+    }
+
+    .track-Standard {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border: 1px solid rgba(47, 93, 70, 0.25);
+    }
+
+    .track-StandardSharp {
+      background: var(--slate-light);
+      color: var(--slate);
+      border: 1px solid rgba(59, 89, 120, 0.25);
+    }
+
+    .member-stats {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .member-stats strong {
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .check-toggle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .member-row.checked .check-toggle-btn {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(47, 93, 70, 0.28);
+    }
+
+    .member-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-edit-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+
+    .icon-edit-btn:active {
+      background: var(--border);
+      color: var(--ink);
+      transform: scale(0.94);
+    }
+
+    .add-member-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--sage);
+      color: #fff;
+      border: 1px solid var(--sage);
+      box-shadow: 0 2px 6px rgba(47, 93, 70, 0.18);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .add-member-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 개별 참여율 상세 모달 & 조원 추가/수정 모달 */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .modal-input:focus {
+      border-color: var(--sage);
+      background: #fff;
+    }
+
+    .pill-select-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .pill-select-grid.tracks {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pill-option {
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .pill-option.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .pill-option.active-Light {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .pill-option.active-Standard {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .pill-option.active-StandardSharp {
+      background: var(--slate-light);
+      border-color: var(--slate);
+      color: var(--slate);
+    }
+
+    .month-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .month-bar-item {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+
+    .month-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .indiv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .indiv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .indiv-row:active {
+      transform: scale(0.985);
+    }
+
+    .mini-track {
+      width: 64px;
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+    }
+
+    /* 2027년 월별 캘린더 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 42, 38, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .calendar-modal {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 48px rgba(45, 42, 38, 0.22);
+      padding: 18px;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cal-month-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-pill {
+      padding: 5px 2px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      transition: all 0.14s;
+    }
+
+    .cal-month-pill.active {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-weekdays span:first-child {
+      color: var(--sunday);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      height: 38px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.14s;
+    }
+
+    .cal-day:hover {
+      background: var(--bg-subtle);
+    }
+
+    .cal-day.is-sunday {
+      color: var(--sunday);
+      opacity: 0.55;
+      background: #FCF6F5;
+    }
+
+    .cal-day.is-selected {
+      background: var(--sage);
+      color: #fff;
+      opacity: 1;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(47, 93, 70, 0.28);
+    }
+
+    .cal-day.has-log::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--sage);
+      position: absolute;
+      bottom: 4px;
+    }
+
+    .cal-day.is-selected.has-log::after {
+      background: #fff;
+    }
+
+    .cal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .cal-close-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* 조별 현황 탭 */
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: all 0.15s ease;
+    }
+
+    .rank-card.selected {
+      background: var(--sage-light);
+      border-color: rgba(47, 93, 70, 0.45);
+    }
+
+    .rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .rank-medal {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .rank-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rank-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .rank-rate {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sage-dark);
+    }
+
+    .go-check-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--sage);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(47, 93, 70, 0.22);
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-done {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+    }
+
+    .status-todo {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    /* 전체 통계 탭 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .kpi-value.sage { color: var(--sage); }
+    .kpi-value.amber { color: var(--amber); }
+
+    .stats-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    thead {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    th, td {
+      padding: 10px 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-total {
+      background: var(--sage-light);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hall-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hall-chip.c100 {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border: 1px solid rgba(47, 93, 70, 0.25);
+    }
+
+    .hall-chip.c90 {
+      background: var(--amber-light);
+      color: #8F5E34;
+      border: 1px solid rgba(198, 139, 89, 0.3);
+    }
+
+    .hall-chip-group {
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 40px 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* 하단 고정 네비게이션 바 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 30;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-item.active {
+      color: var(--sage);
+      font-weight: 700;
+      background: var(--sage-light);
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(45, 42, 38, 0.92);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- 모드 안내 배지 -->
+    <div id="modeBanner" class="mode-banner">
+      <span class="mode-dot"></span>
+      <span id="modeBannerText">미리보기 모드 · Supabase 키 입력 시 실시간 연동</span>
+    </div>
+
+    <!-- 상단 고정 헤더 -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">2027 찬청 성경읽기</div>
+          <div class="brand-sub">2027.01.01 ~ 12.31 · 월~토 313일</div>
+        </div>
+      </div>
+      <div class="header-group-badge">
+        <span class="header-group-dot"></span>
+        <span id="headerGroupText">1조</span>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main>
+      <section id="tab-check" class="tab-panel"></section>
+      <section id="tab-groups" class="tab-panel hidden"></section>
+      <section id="tab-stats" class="tab-panel hidden"></section>
+    </main>
+
+    <!-- 하단 고정 네비게이션 바 -->
+    <nav class="bottom-nav" aria-label="메인 메뉴">
+      <button class="nav-item active" data-tab="check" onclick="switchTab('check')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>조원 체크</span>
+      </button>
+      <button class="nav-item" data-tab="groups" onclick="switchTab('groups')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>조별 현황</span>
+      </button>
+      <button class="nav-item" data-tab="stats" onclick="switchTab('stats')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>전체 통계</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 2027년 월별 캘린더 모달 -->
+  <div id="calendarModal" class="modal-backdrop hidden" onclick="onCalendarBackdropClick(event)">
+    <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="2027년 달력 선택">
+      <div class="cal-header">
+        <button class="date-nav-btn" id="calPrevBtn" onclick="shiftCalendarMonth(-1)" aria-label="이전 달">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="cal-title" id="calTitle">2027년 1월</div>
+        <button class="date-nav-btn" id="calNextBtn" onclick="shiftCalendarMonth(1)" aria-label="다음 달">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div class="cal-month-pills" id="calMonthPills"></div>
+      <div class="cal-weekdays">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-footer">
+        <span>일요일은 주일/휴식 (참여율 계산 제외)</span>
+        <button class="cal-close-btn" onclick="closeCalendarModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 기록 초기화 확인 모달 (커스텀) -->
+  <div id="resetModal" class="modal-backdrop hidden" onclick="onResetBackdropClick(event)">
+    <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="기록 초기화 확인" style="max-width:340px;text-align:center;">
+      <div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px;">전체 기록을 초기화할까요?</div>
+      <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;margin-bottom:18px;">
+        미리보기 모드에 저장된 모든 체크 기록이 삭제되며,<br/>모든 조원의 참여율이 <strong>0%</strong>로 돌아갑니다.
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="cal-close-btn" style="padding:10px;" onclick="closeResetModal()">취소</button>
+        <button style="padding:10px;border-radius:10px;background:var(--sunday);color:#fff;font-size:12px;font-weight:700;" onclick="confirmResetLogs()">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 개인 참여율 상세 모달 -->
+  <div id="memberDetailModal" class="modal-backdrop hidden" onclick="onMemberDetailBackdropClick(event)">
+    <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="개인 참여율 상세" id="memberDetailContent"></div>
+  </div>
+
+  <!-- 조원 추가 / 수정 모달 -->
+  <div id="memberFormModal" class="modal-backdrop hidden" onclick="onMemberFormBackdropClick(event)">
+    <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="조원 정보 관리" id="memberFormContent"></div>
+  </div>
+
+  <!-- 조원 삭제 확인 모달 (커스텀) -->
+  <div id="deleteMemberModal" class="modal-backdrop hidden" onclick="onDeleteMemberBackdropClick(event)">
+    <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="조원 삭제 확인" style="max-width:340px;text-align:center;">
+      <div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px;">정말 삭제할까요?</div>
+      <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;margin-bottom:18px;" id="deleteMemberDesc">
+        체크 기록도 함께 삭제됩니다.
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="cal-close-btn" style="padding:10px;" onclick="closeDeleteMemberModal()">취소</button>
+        <button style="padding:10px;border-radius:10px;background:var(--sunday);color:#fff;font-size:12px;font-weight:700;" onclick="confirmDeleteMember()">삭제하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 권한 설정 안내 모달 (members 쓰기 권한 42501 발생 시) -->
+  <div id="permSqlModal" class="modal-backdrop hidden" onclick="onPermSqlBackdropClick(event)">
+    <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="권한 설정 안내">
+      <div style="font-size:15px;font-weight:800;color:var(--sage-dark);margin-bottom:6px;text-align:center;">조원 추가·수정 권한 설정 안내</div>
+      <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;text-align:center;line-height:1.45;">
+        Supabase DB에서 <strong>members</strong> 테이블의 쓰기(insert/update/delete) 권한이 닫혀 있습니다.<br/>
+        <strong>SQL Editor → Create a new snippet</strong>에 붙여넣고 <strong>Run</strong>을 눌러주세요.
+      </div>
+      <pre id="permSqlPre" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:10px;line-height:1.4;color:var(--ink);overflow-x:auto;white-space:pre;margin-bottom:12px;"></pre>
+      <button onclick="copyMemberPermSql()" style="width:100%;padding:11px;border-radius:12px;background:var(--amber);color:#fff;font-size:13px;font-weight:700;margin-bottom:8px;">SQL 복사하기</button>
+      <button class="cal-close-btn" style="width:100%;padding:10px;" onclick="closePermSqlModal()">닫기</button>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // ★ Supabase 연동 설정 (여기에 본인 프로젝트의 값만 입력하면 실시간 연동됩니다)
+    //    주의: sb_secret_... 키는 절대 넣지 말고, 공개용 publishable key만 넣으세요.
+    // =========================================================================
+    const SUPABASE_URL = 'https://xfkoczhypuheqgrscpfi.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_1YibWgDsKakVtqP3ia3DBA_GrYDaOF_';
+    // =========================================================================
+
+    const IS_SUPABASE_MODE =
+      Boolean(SUPABASE_URL && SUPABASE_KEY) &&
+      !SUPABASE_URL.includes('여기에_') &&
+      !SUPABASE_KEY.includes('여기에_');
+
+    // 강제 미리보기 전환 여부 (연동 오류 시 사용자가 바로 테스트 가능)
+    let forcePreviewMode = false;
+
+    function isLiveMode() {
+      return IS_SUPABASE_MODE && !forcePreviewMode;
+    }
+
+    // 42501 권한 오류 발생 시 화면에서 바로 복사할 수 있는 SQL 스크립트
+    const FIX_SQL_TEXT = `grant usage on schema public to anon;
+grant select on table public.members to anon;
+grant select, insert, delete on table public.logs to anon;
+grant usage, select on all sequences in schema public to anon;
+
+alter table public.members enable row level security;
+alter table public.logs enable row level security;
+
+drop policy if exists "Allow read members" on public.members;
+drop policy if exists "Allow read logs" on public.logs;
+drop policy if exists "Allow insert logs" on public.logs;
+drop policy if exists "Allow delete logs" on public.logs;
+
+create policy "Allow read members" on public.members for select to anon using (true);
+create policy "Allow read logs" on public.logs for select to anon using (true);
+create policy "Allow insert logs" on public.logs for insert to anon with check (true);
+create policy "Allow delete logs" on public.logs for delete to anon using (true);`;
+
+    // members 테이블 추가/수정/삭제 권한 SQL
+    const MEMBER_PERM_SQL_TEXT = `grant usage on schema public to anon;
+grant select, insert, update, delete on table public.members to anon;
+grant select, insert, delete on table public.logs to anon;
+grant usage, select on all sequences in schema public to anon;
+
+alter table public.members enable row level security;
+drop policy if exists "Allow insert members" on public.members;
+drop policy if exists "Allow update members" on public.members;
+drop policy if exists "Allow delete members" on public.members;
+
+create policy "Allow insert members" on public.members for insert to anon with check (true);
+create policy "Allow update members" on public.members for update to anon using (true) with check (true);
+create policy "Allow delete members" on public.members for delete to anon using (true);`;
+
+    const PROJECT_YEAR = 2027;
+    const PROJECT_START = '2027-01-01';
+    const PROJECT_END = '2027-12-31';
+    const GROUPS = [1, 2, 3, 4, 5];
+    const TRACKS = ['Light', 'Standard', 'Standard#'];
+    const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+    // 새 버전 저장 키 (이전 테스트 데이터와 완전히 분리)
+    const STORAGE_KEYS = {
+      MEMBERS: 'bible_2027_clean_v1_members',
+      LOGS: 'bible_2027_clean_v1_logs',
+      GROUP: 'bible_2027_clean_v1_group'
+    };
+
+    // 1~5조 전체 명단 (총 101명)
+    const SEED_MEMBERS = [
+      // 1조 (21명)
+      { id: 1, group_no: 1, name: '김예찬', level: 'Light' },
+      { id: 2, group_no: 1, name: '조우혁', level: 'Standard' },
+      { id: 3, group_no: 1, name: '고일웅', level: 'Light' },
+      { id: 4, group_no: 1, name: '김범주', level: 'Light' },
+      { id: 5, group_no: 1, name: '김태영', level: 'Standard' },
+      { id: 6, group_no: 1, name: '박찬휘', level: 'Light' },
+      { id: 7, group_no: 1, name: '신현중', level: 'Light' },
+      { id: 8, group_no: 1, name: '오현우', level: 'Standard' },
+      { id: 9, group_no: 1, name: '윤승윤', level: 'Light' },
+      { id: 10, group_no: 1, name: '장승주', level: 'Standard#' },
+      { id: 11, group_no: 1, name: '허리재', level: 'Light' },
+      { id: 12, group_no: 1, name: '형희선', level: 'Standard' },
+      { id: 13, group_no: 1, name: '김다미', level: 'Light' },
+      { id: 14, group_no: 1, name: '김나영', level: 'Light' },
+      { id: 15, group_no: 1, name: '김서연', level: 'Light' },
+      { id: 16, group_no: 1, name: '김효정', level: 'Light' },
+      { id: 17, group_no: 1, name: '박경은', level: 'Light' },
+      { id: 18, group_no: 1, name: '이희원', level: 'Light' },
+      { id: 19, group_no: 1, name: '장하라', level: 'Standard' },
+      { id: 20, group_no: 1, name: '조 현', level: 'Light' },
+      { id: 21, group_no: 1, name: '채정은', level: 'Light' },
+
+      // 2조 (19명)
+      { id: 22, group_no: 2, name: '구희원', level: 'Light' },
+      { id: 23, group_no: 2, name: '이생수', level: 'Standard#' },
+      { id: 24, group_no: 2, name: '김동준', level: 'Light' },
+      { id: 25, group_no: 2, name: '문성민', level: 'Light' },
+      { id: 26, group_no: 2, name: '손주찬', level: 'Light' },
+      { id: 27, group_no: 2, name: '오희망', level: 'Light' },
+      { id: 28, group_no: 2, name: '이건용', level: 'Light' },
+      { id: 29, group_no: 2, name: '주성훈', level: 'Light' },
+      { id: 30, group_no: 2, name: '이강민', level: 'Light' },
+      { id: 31, group_no: 2, name: '김미연', level: 'Light' },
+      { id: 32, group_no: 2, name: '조예은', level: 'Standard' },
+      { id: 33, group_no: 2, name: '김슬기', level: 'Standard#' },
+      { id: 34, group_no: 2, name: '김은성', level: 'Light' },
+      { id: 35, group_no: 2, name: '김정민', level: 'Light' },
+      { id: 36, group_no: 2, name: '박지효', level: 'Standard' },
+      { id: 37, group_no: 2, name: '심아영', level: 'Light' },
+      { id: 38, group_no: 2, name: '윤하은', level: 'Light' },
+      { id: 39, group_no: 2, name: '이은율', level: 'Light' },
+      { id: 40, group_no: 2, name: '이서연', level: 'Light' },
+
+      // 3조 (20명)
+      { id: 41, group_no: 3, name: '안광섭', level: 'Light' },
+      { id: 42, group_no: 3, name: '장영찬', level: 'Standard' },
+      { id: 43, group_no: 3, name: '김우진', level: 'Light' },
+      { id: 44, group_no: 3, name: '김지수', level: 'Light' },
+      { id: 45, group_no: 3, name: '김현종', level: 'Light' },
+      { id: 46, group_no: 3, name: '박주안', level: 'Light' },
+      { id: 47, group_no: 3, name: '박주원', level: 'Light' },
+      { id: 48, group_no: 3, name: '윤경모', level: 'Standard' },
+      { id: 49, group_no: 3, name: '이재현', level: 'Standard' },
+      { id: 50, group_no: 3, name: '탁지원', level: 'Light' },
+      { id: 51, group_no: 3, name: '형희수', level: 'Standard' },
+      { id: 52, group_no: 3, name: '유민지', level: 'Light' },
+      { id: 53, group_no: 3, name: '김단비', level: 'Light' },
+      { id: 54, group_no: 3, name: '김수아', level: 'Standard' },
+      { id: 55, group_no: 3, name: '박채원', level: 'Light' },
+      { id: 56, group_no: 3, name: '이가원', level: 'Light' },
+      { id: 57, group_no: 3, name: '이금희', level: 'Light' },
+      { id: 58, group_no: 3, name: '정다희', level: 'Standard' },
+      { id: 59, group_no: 3, name: '조하영', level: 'Light' },
+      { id: 60, group_no: 3, name: '송혜원', level: 'Light' },
+
+      // 4조 (20명)
+      { id: 61, group_no: 4, name: '김하늘', level: 'Standard#' },
+      { id: 62, group_no: 4, name: '김찬주', level: 'Standard#' },
+      { id: 63, group_no: 4, name: '김지환', level: 'Light' },
+      { id: 64, group_no: 4, name: '김하민(B)', level: 'Light' },
+      { id: 65, group_no: 4, name: '박환희', level: 'Light' },
+      { id: 66, group_no: 4, name: '심의현', level: 'Light' },
+      { id: 67, group_no: 4, name: '이재경', level: 'Light' },
+      { id: 68, group_no: 4, name: '염승진', level: 'Light' },
+      { id: 69, group_no: 4, name: '장민우', level: 'Light' },
+      { id: 70, group_no: 4, name: '강채호', level: 'Standard' },
+      { id: 71, group_no: 4, name: '조은해', level: 'Light' },
+      { id: 72, group_no: 4, name: '김보람', level: 'Standard' },
+      { id: 73, group_no: 4, name: '김시은', level: 'Light' },
+      { id: 74, group_no: 4, name: '송하영', level: 'Light' },
+      { id: 75, group_no: 4, name: '신해윤', level: 'Light' },
+      { id: 76, group_no: 4, name: '심수현', level: 'Light' },
+      { id: 77, group_no: 4, name: '이고은', level: 'Standard' },
+      { id: 78, group_no: 4, name: '이현지', level: 'Light' },
+      { id: 79, group_no: 4, name: '정수민', level: 'Light' },
+      { id: 80, group_no: 4, name: '허정인', level: 'Light' },
+
+      // 5조 (21명)
+      { id: 81, group_no: 5, name: '박상인', level: 'Standard' },
+      { id: 82, group_no: 5, name: '전요한', level: 'Standard#' },
+      { id: 83, group_no: 5, name: '김도언', level: 'Light' },
+      { id: 84, group_no: 5, name: '김 준', level: 'Light' },
+      { id: 85, group_no: 5, name: '신지언', level: 'Light' },
+      { id: 86, group_no: 5, name: '이지민', level: 'Light' },
+      { id: 87, group_no: 5, name: '이현민', level: 'Light' },
+      { id: 88, group_no: 5, name: '임도혁', level: 'Light' },
+      { id: 89, group_no: 5, name: '이강우', level: 'Light' },
+      { id: 90, group_no: 5, name: '장도혁', level: 'Light' },
+      { id: 91, group_no: 5, name: '남혜지', level: 'Standard' },
+      { id: 92, group_no: 5, name: '이다은', level: 'Standard' },
+      { id: 93, group_no: 5, name: '강여은', level: 'Light' },
+      { id: 94, group_no: 5, name: '고희진', level: 'Light' },
+      { id: 95, group_no: 5, name: '김하민(S)', level: 'Light' },
+      { id: 96, group_no: 5, name: '김하영', level: 'Light' },
+      { id: 97, group_no: 5, name: '박혜민', level: 'Light' },
+      { id: 98, group_no: 5, name: '심민영', level: 'Light' },
+      { id: 99, group_no: 5, name: '이세은', level: 'Light' },
+      { id: 100, group_no: 5, name: '최하은', level: 'Light' },
+      { id: 101, group_no: 5, name: '함지혜', level: 'Light' }
+    ];
+
+    // =========================================================================
+    // 2027년 날짜 유틸
+    // =========================================================================
+    function formatDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDotDate(dateStr) {
+      const d = parseLocalDate(dateStr);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}.${m}.${day} (${DAY_KO[d.getDay()]})`;
+    }
+
+    function isSundayDate(dateStr) {
+      return parseLocalDate(dateStr).getDay() === 0;
+    }
+
+    function shiftDate(dateStr, delta) {
+      const d = parseLocalDate(dateStr);
+      d.setDate(d.getDate() + delta);
+      const next = formatDate(d);
+      if (next < PROJECT_START) return PROJECT_START;
+      if (next > PROJECT_END) return PROJECT_END;
+      return next;
+    }
+
+    // 2027-01-01 ~ 2027-12-31 월~토 전체 배열 (일요일 52일 제외 총 313일)
+    function buildReadingDates() {
+      const dates = [];
+      const cur = parseLocalDate(PROJECT_START);
+      const end = parseLocalDate(PROJECT_END);
+      while (cur <= end) {
+        if (cur.getDay() !== 0) {
+          dates.push(formatDate(cur));
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return dates;
+    }
+
+    const READING_DATES = buildReadingDates(); // 313일
+    const MONTH_DATES = Array.from({ length: 12 }, (_, idx) => {
+      const prefix = `${PROJECT_YEAR}-${String(idx + 1).padStart(2, '0')}-`;
+      return READING_DATES.filter(d => d.startsWith(prefix));
+    });
+
+    const REAL_TODAY_STR = formatDate(new Date());
+    const IS_IN_2027 = REAL_TODAY_STR >= PROJECT_START && REAL_TODAY_STR <= PROJECT_END;
+    const DEFAULT_DATE = IS_IN_2027 ? REAL_TODAY_STR : PROJECT_START;
+
+    // =========================================================================
+    // DataService : Supabase REST API / Local 데모 모드 자동 전환
+    // =========================================================================
+    const DataService = (() => {
+      const baseUrl = SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+      // sb_publishable_... 키는 JWT가 아니므로 Authorization: Bearer 없이 apikey만 전송
+      // (레거시 JWT anon 키 'eyJ...' 인 경우에만 Authorization 헤더 포함)
+      const headers = {
+        apikey: SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      };
+      if (SUPABASE_KEY.startsWith('eyJ')) {
+        headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+      }
+
+      // Supabase JSON 에러 응답 파싱 헬퍼
+      async function createHttpError(prefix, res) {
+        let detail = res.statusText || '';
+        let code = null;
+        try {
+          const text = await res.text();
+          if (text) {
+            try {
+              const json = JSON.parse(text);
+              code = json.code || null;
+              detail = json.message || text;
+            } catch {
+              detail = text;
+            }
+          }
+        } catch {}
+        const err = new Error(`${prefix} (${res.status}): ${detail}`);
+        err.status = res.status;
+        err.code = code;
+        return err;
+      }
+
+      // 완전 초기 상태(빈 배열)로 시작 — 가상/데모 체크 기록을 절대 자동 생성하지 않음
+      function getDemoLogs() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.LOGS);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return Array.isArray(parsed) ? parsed : [];
+          }
+        } catch {}
+        return [];
+      }
+
+      function saveDemoLogs(logs) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs));
+        } catch {}
+      }
+
+      function getDemoMembers() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.MEMBERS);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch {}
+        return SEED_MEMBERS.slice();
+      }
+
+      function saveDemoMembers(members) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(members));
+        } catch {}
+      }
+
+      return {
+        async loadAll() {
+          if (!isLiveMode()) {
+            return {
+              members: getDemoMembers(),
+              logs: getDemoLogs()
+            };
+          }
+
+          const [mRes, lRes] = await Promise.all([
+            fetch(`${baseUrl}/rest/v1/members?select=id,group_no,name,level&order=group_no.asc,id.asc`, { headers }),
+            fetch(`${baseUrl}/rest/v1/logs?select=id,member_id,read_date,checked_at&read_date=gte.${PROJECT_START}&read_date=lte.${PROJECT_END}&limit=50000`, { headers })
+          ]);
+
+          if (!mRes.ok) throw await createHttpError('members 조회 실패', mRes);
+          if (!lRes.ok) throw await createHttpError('logs 조회 실패', lRes);
+
+          const [members, logs] = await Promise.all([mRes.json(), lRes.json()]);
+          return { members, logs };
+        },
+
+        async addMember({ group_no, name, level }) {
+          if (!isLiveMode()) {
+            const members = getDemoMembers();
+            if (members.some(m => Number(m.group_no) === Number(group_no) && m.name === name)) {
+              const err = new Error('같은 조에 이미 동일한 이름이 있습니다.');
+              err.code = '23505';
+              err.status = 409;
+              throw err;
+            }
+            const nextId = members.reduce((max, m) => Math.max(max, Number(m.id) || 0), 0) + 1;
+            const created = { id: nextId, group_no: Number(group_no), name, level };
+            members.push(created);
+            saveDemoMembers(members);
+            return created;
+          }
+
+          const res = await fetch(`${baseUrl}/rest/v1/members`, {
+            method: 'POST',
+            headers: { ...headers, Prefer: 'return=representation' },
+            body: JSON.stringify({ group_no: Number(group_no), name, level })
+          });
+          if (!res.ok) throw await createHttpError('조원 추가 실패', res);
+          const rows = await res.json();
+          return Array.isArray(rows) ? rows[0] : rows;
+        },
+
+        async updateMember(id, { group_no, name, level }) {
+          if (!isLiveMode()) {
+            const members = getDemoMembers();
+            if (members.some(m => m.id !== id && Number(m.group_no) === Number(group_no) && m.name === name)) {
+              const err = new Error('같은 조에 이미 동일한 이름이 있습니다.');
+              err.code = '23505';
+              err.status = 409;
+              throw err;
+            }
+            const idx = members.findIndex(m => m.id === id);
+            if (idx === -1) throw new Error('수정할 조원을 찾을 수 없습니다.');
+            members[idx] = { ...members[idx], group_no: Number(group_no), name, level };
+            saveDemoMembers(members);
+            return members[idx];
+          }
+
+          const res = await fetch(`${baseUrl}/rest/v1/members?id=eq.${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            headers: { ...headers, Prefer: 'return=representation' },
+            body: JSON.stringify({ group_no: Number(group_no), name, level })
+          });
+          if (!res.ok) throw await createHttpError('조원 수정 실패', res);
+          const rows = await res.json();
+          return Array.isArray(rows) ? rows[0] : rows;
+        },
+
+        async deleteMember(id) {
+          if (!isLiveMode()) {
+            saveDemoMembers(getDemoMembers().filter(m => m.id !== id));
+            saveDemoLogs(getDemoLogs().filter(l => l.member_id !== id));
+            return true;
+          }
+
+          const res = await fetch(`${baseUrl}/rest/v1/members?id=eq.${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers
+          });
+          if (!res.ok) throw await createHttpError('조원 삭제 실패', res);
+          return true;
+        },
+
+        async addLog(memberId, date) {
+          if (!isLiveMode()) {
+            const logs = getDemoLogs();
+            if (!logs.some(l => l.member_id === memberId && l.read_date === date)) {
+              logs.push({ member_id: memberId, read_date: date, checked_at: new Date().toISOString() });
+              saveDemoLogs(logs);
+            }
+            return true;
+          }
+
+          const res = await fetch(`${baseUrl}/rest/v1/logs`, {
+            method: 'POST',
+            headers: { ...headers, Prefer: 'resolution=ignore-duplicates' },
+            body: JSON.stringify({
+              member_id: memberId,
+              read_date: date,
+              checked_at: new Date().toISOString()
+            })
+          });
+          if (!res.ok) throw await createHttpError('체크 저장 실패', res);
+          return true;
+        },
+
+        async removeLog(memberId, date) {
+          if (!isLiveMode()) {
+            saveDemoLogs(getDemoLogs().filter(l => !(l.member_id === memberId && l.read_date === date)));
+            return true;
+          }
+
+          const res = await fetch(
+            `${baseUrl}/rest/v1/logs?member_id=eq.${encodeURIComponent(memberId)}&read_date=eq.${encodeURIComponent(date)}`,
+            { method: 'DELETE', headers }
+          );
+          if (!res.ok) throw await createHttpError('체크 해제 실패', res);
+          return true;
+        },
+
+        async batchSet(memberIds, date, checked) {
+          if (!isLiveMode()) {
+            let logs = getDemoLogs();
+            const idSet = new Set(memberIds);
+            if (checked) {
+              const existing = new Set(logs.filter(l => l.read_date === date).map(l => l.member_id));
+              memberIds.forEach(id => {
+                if (!existing.has(id)) {
+                  logs.push({ member_id: id, read_date: date, checked_at: new Date().toISOString() });
+                }
+              });
+            } else {
+              logs = logs.filter(l => !(l.read_date === date && idSet.has(l.member_id)));
+            }
+            saveDemoLogs(logs);
+            return true;
+          }
+
+          if (checked) {
+            const payload = memberIds.map(id => ({
+              member_id: id,
+              read_date: date,
+              checked_at: new Date().toISOString()
+            }));
+            const res = await fetch(`${baseUrl}/rest/v1/logs`, {
+              method: 'POST',
+              headers: { ...headers, Prefer: 'resolution=ignore-duplicates' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw await createHttpError('전체 체크 실패', res);
+          } else {
+            const res = await fetch(
+              `${baseUrl}/rest/v1/logs?read_date=eq.${encodeURIComponent(date)}&member_id=in.(${memberIds.join(',')})`,
+              { method: 'DELETE', headers }
+            );
+            if (!res.ok) throw await createHttpError('전체 해제 실패', res);
+          }
+          return true;
+        },
+
+        async removeLog(memberId, date) {
+          if (!isLiveMode()) {
+            saveDemoLogs(getDemoLogs().filter(l => !(l.member_id === memberId && l.read_date === date)));
+            return true;
+          }
+
+          const res = await fetch(
+            `${baseUrl}/rest/v1/logs?member_id=eq.${encodeURIComponent(memberId)}&read_date=eq.${encodeURIComponent(date)}`,
+            { method: 'DELETE', headers }
+          );
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            throw new Error(`체크 해제 실패 (${res.status}): ${errText || res.statusText}`);
+          }
+          return true;
+        },
+
+        async batchSet(memberIds, date, checked) {
+          if (!isLiveMode()) {
+            let logs = getDemoLogs();
+            const idSet = new Set(memberIds);
+            if (checked) {
+              const existing = new Set(logs.filter(l => l.read_date === date).map(l => l.member_id));
+              memberIds.forEach(id => {
+                if (!existing.has(id)) {
+                  logs.push({ member_id: id, read_date: date, checked_at: new Date().toISOString() });
+                }
+              });
+            } else {
+              logs = logs.filter(l => !(l.read_date === date && idSet.has(l.member_id)));
+            }
+            saveDemoLogs(logs);
+            return true;
+          }
+
+          if (checked) {
+            const payload = memberIds.map(id => ({
+              member_id: id,
+              read_date: date,
+              checked_at: new Date().toISOString()
+            }));
+            const res = await fetch(`${baseUrl}/rest/v1/logs`, {
+              method: 'POST',
+              headers: { ...headers, Prefer: 'resolution=ignore-duplicates' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              const errText = await res.text().catch(() => '');
+              throw new Error(`전체 체크 실패 (${res.status}): ${errText || res.statusText}`);
+            }
+          } else {
+            const res = await fetch(
+              `${baseUrl}/rest/v1/logs?read_date=eq.${encodeURIComponent(date)}&member_id=in.(${memberIds.join(',')})`,
+              { method: 'DELETE', headers }
+            );
+            if (!res.ok) {
+              const errText = await res.text().catch(() => '');
+              throw new Error(`전체 해제 실패 (${res.status}): ${errText || res.statusText}`);
+            }
+          }
+          return true;
+        },
+
+        getSavedGroup() {
+          const g = Number(localStorage.getItem(STORAGE_KEYS.GROUP));
+          return GROUPS.includes(g) ? g : 1;
+        },
+
+        saveGroup(groupNo) {
+          localStorage.setItem(STORAGE_KEYS.GROUP, String(groupNo));
+        },
+
+        clearDemoLogs() {
+          try {
+            localStorage.removeItem(STORAGE_KEYS.LOGS);
+          } catch {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 앱 상태
+    // =========================================================================
+    const state = {
+      activeTab: 'check',
+      selectedGroup: DataService.getSavedGroup(),
+      selectedDate: DEFAULT_DATE,
+      calendarMonth: parseLocalDate(DEFAULT_DATE).getMonth() + 1, // 1~12
+      searchQuery: '',
+      statusFilter: 'all', // 'all' | 'todo' | 'done'
+      expandedGroup: null,
+      loading: true,
+      members: [],
+      logSet: new Set(), // `${member_id}|${read_date}`
+      // 전체 통계 -> 개별 참여율 전체 현황 필터/정렬
+      indivSearch: '',
+      indivGroupFilter: 'all', // 'all' | 1..5
+      indivSort: 'rate_desc', // 'rate_desc' | 'rate_asc' | 'name_asc'
+      // 조원 추가/수정 모달 임시 상태
+      formMode: 'add', // 'add' | 'edit'
+      formMemberId: null,
+      formName: '',
+      formGroup: 1,
+      formLevel: 'Light'
+    };
+
+    function logKey(memberId, date) {
+      return `${memberId}|${date}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function trackClass(level) {
+      if (level === 'Standard#') return 'track-StandardSharp';
+      if (level === 'Standard') return 'track-Standard';
+      return 'track-Light';
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    // 2027년 전체(월~토 313일) 기준 누적 참여율 또는 현재 선택월 기준 계산
+    function getMemberAnnualStats(memberId) {
+      let done = 0;
+      for (let i = 0; i < READING_DATES.length; i++) {
+        if (state.logSet.has(logKey(memberId, READING_DATES[i]))) done++;
+      }
+      const total = READING_DATES.length;
+      const rate = total ? Math.round((done / total) * 1000) / 10 : 0;
+      return { done, total, rate };
+    }
+
+    // 선택한 날짜가 속한 달의 참여율
+    function getMemberMonthStats(memberId, month1to12) {
+      const dates = MONTH_DATES[month1to12 - 1];
+      let done = 0;
+      for (let i = 0; i < dates.length; i++) {
+        if (state.logSet.has(logKey(memberId, dates[i]))) done++;
+      }
+      const total = dates.length;
+      const rate = total ? Math.round((done / total) * 1000) / 10 : 0;
+      return { done, total, rate };
+    }
+
+    // =========================================================================
+    // 2027년 월별 캘린더 모달 제어
+    // =========================================================================
+    function openCalendarModal() {
+      state.calendarMonth = parseLocalDate(state.selectedDate).getMonth() + 1;
+      renderCalendarModal();
+      document.getElementById('calendarModal').classList.remove('hidden');
+    }
+
+    function closeCalendarModal() {
+      document.getElementById('calendarModal').classList.add('hidden');
+    }
+
+    function onCalendarBackdropClick(e) {
+      if (e.target.id === 'calendarModal') closeCalendarModal();
+    }
+
+    function shiftCalendarMonth(delta) {
+      const next = state.calendarMonth + delta;
+      if (next < 1 || next > 12) return;
+      state.calendarMonth = next;
+      renderCalendarModal();
+    }
+
+    function setCalendarMonth(m) {
+      state.calendarMonth = m;
+      renderCalendarModal();
+    }
+
+    function selectCalendarDate(dateStr) {
+      state.selectedDate = dateStr;
+      closeCalendarModal();
+      renderActiveTab();
+    }
+
+    function renderCalendarModal() {
+      const m = state.calendarMonth;
+      document.getElementById('calTitle').textContent = `${PROJECT_YEAR}년 ${m}월`;
+      document.getElementById('calPrevBtn').disabled = m <= 1;
+      document.getElementById('calNextBtn').disabled = m >= 12;
+
+      document.getElementById('calMonthPills').innerHTML = Array.from({ length: 12 }, (_, idx) => {
+        const mm = idx + 1;
+        return `<button class="cal-month-pill ${mm === m ? 'active' : ''}" onclick="setCalendarMonth(${mm})">${mm}월</button>`;
+      }).join('');
+
+      const firstDay = new Date(PROJECT_YEAR, m - 1, 1);
+      const startWeekday = firstDay.getDay(); // 0(일)~6(토)
+      const daysInMonth = new Date(PROJECT_YEAR, m, 0).getDate();
+
+      // 현재 선택된 조에서 체크 기록이 있는 날짜 확인
+      const groupMemberIds = state.members
+        .filter(mem => Number(mem.group_no) === state.selectedGroup)
+        .map(mem => mem.id);
+
+      let cells = '';
+      for (let i = 0; i < startWeekday; i++) {
+        cells += `<div></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = `${PROJECT_YEAR}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const weekday = new Date(PROJECT_YEAR, m - 1, day).getDay();
+        const isSun = weekday === 0;
+        const isSel = dStr === state.selectedDate;
+        const hasLog = groupMemberIds.some(id => state.logSet.has(logKey(id, dStr)));
+
+        const cls = [
+          'cal-day',
+          isSun ? 'is-sunday' : '',
+          isSel ? 'is-selected' : '',
+          hasLog ? 'has-log' : ''
+        ].filter(Boolean).join(' ');
+
+        cells += `<button class="${cls}" onclick="selectCalendarDate('${dStr}')">${day}</button>`;
+      }
+
+      document.getElementById('calGrid').innerHTML = cells;
+    }
+
+    // =========================================================================
+    // 초기화 및 네비게이션
+    // =========================================================================
+    function updateModeBanner() {
+      const banner = document.getElementById('modeBanner');
+      const text = document.getElementById('modeBannerText');
+      if (isLiveMode()) {
+        banner.classList.add('live');
+        text.textContent = '실시간 연동 모드 · Supabase DB';
+      } else {
+        banner.classList.remove('live');
+        text.textContent = '미리보기 모드 · Supabase 키 입력 시 실시간 연동';
+      }
+    }
+
+    function updateHeader() {
+      document.getElementById('headerGroupText').textContent = `${state.selectedGroup}조`;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['check', 'groups', 'stats'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderActiveTab() {
+      updateHeader();
+      if (state.loading) {
+        document.getElementById(`tab-${state.activeTab}`).innerHTML =
+          `<div class="loading-box">명단과 체크 기록을 불러오는 중입니다...</div>`;
+        return;
+      }
+      if (state.activeTab === 'check') renderCheckTab();
+      else if (state.activeTab === 'groups') renderGroupsTab();
+      else renderStatsTab();
+    }
+
+    // =========================================================================
+    // 1. [조원 체크] 탭
+    // =========================================================================
+    function renderCheckTab() {
+      const container = document.getElementById('tab-check');
+      const members = state.members.filter(m => Number(m.group_no) === state.selectedGroup);
+
+      const totalCount = members.length;
+      const doneCount = members.filter(m => state.logSet.has(logKey(m.id, state.selectedDate))).length;
+      const todayRate = totalCount ? Math.round((doneCount / totalCount) * 1000) / 10 : 0;
+      const isSun = isSundayDate(state.selectedDate);
+      const isDefaultDate = state.selectedDate === DEFAULT_DATE;
+      const jumpLabel = IS_IN_2027 ? '오늘' : '시작일(1/1)';
+      const currentMonth = parseLocalDate(state.selectedDate).getMonth() + 1;
+
+      const q = state.searchQuery.trim();
+      const filtered = members.filter(m => {
+        const isDone = state.logSet.has(logKey(m.id, state.selectedDate));
+        if (q && !m.name.includes(q)) return false;
+        if (state.statusFilter === 'done' && !isDone) return false;
+        if (state.statusFilter === 'todo' && isDone) return false;
+        return true;
+      });
+
+      container.innerHTML = `
+        <!-- 조 선택 알약 버튼 -->
+        <div class="group-pills" role="tablist" aria-label="조 선택">
+          ${GROUPS.map(g => `
+            <button class="group-pill ${state.selectedGroup === g ? 'active' : ''}" onclick="selectGroup(${g})">${g}조</button>
+          `).join('')}
+        </div>
+
+        <!-- 2027년 날짜 이동 & 달력 모달 버튼 -->
+        <div class="date-bar">
+          <button class="date-nav-btn" aria-label="이전 날짜" onclick="changeDate(-1)" ${state.selectedDate <= PROJECT_START ? 'disabled' : ''}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="date-center">
+            <button class="date-picker-btn ${isSun ? 'sunday-text' : ''}" onclick="openCalendarModal()" aria-label="2027년 달력 열기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span>${formatDotDate(state.selectedDate)}</span>
+            </button>
+            <button class="today-btn ${isDefaultDate ? 'is-active' : ''}" onclick="goDefaultDate()">${jumpLabel}</button>
+          </div>
+          <button class="date-nav-btn" aria-label="다음 날짜" onclick="changeDate(1)" ${state.selectedDate >= PROJECT_END ? 'disabled' : ''}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        ${isSun ? `
+          <div class="sunday-notice">
+            <span>⛪</span>
+            <span>일요일은 주일/휴식일입니다. (참여율 계산 313일에서 제외됨)</span>
+          </div>
+        ` : ''}
+
+        <!-- 요약 카드 -->
+        <div class="card">
+          <div class="summary-top">
+            <div>
+              <div class="summary-label">${state.selectedGroup}조 완료 인원</div>
+              <div class="summary-count">${doneCount} <span>/ ${totalCount}명</span></div>
+            </div>
+            <div class="summary-rate">
+              <div class="summary-label">성경읽기 참여율</div>
+              <div><span class="summary-rate-num">${todayRate}</span><span class="summary-rate-unit">%</span></div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${todayRate}%"></div>
+          </div>
+        </div>
+
+        <!-- 검색 · 필터 · 일괄 체크 -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input class="search-input" type="text" placeholder="조원 이름 검색..." value="${escapeHtml(state.searchQuery)}" oninput="onSearchInput(this.value)" />
+          </div>
+          <div class="toolbar-row">
+            <div class="filter-chips">
+              <button class="filter-chip ${state.statusFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">전체</button>
+              <button class="filter-chip ${state.statusFilter === 'todo' ? 'active' : ''}" onclick="setFilter('todo')">미완료</button>
+              <button class="filter-chip ${state.statusFilter === 'done' ? 'active' : ''}" onclick="setFilter('done')">완료</button>
+            </div>
+            <div class="batch-actions">
+              <button class="add-member-btn" onclick="openAddMemberModal()">+ 조원 추가</button>
+              <button class="batch-btn primary" onclick="handleBatch(true)">전체 체크</button>
+              <button class="batch-btn" onclick="handleBatch(false)">전체 해제</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 조원 체크리스트 -->
+        <div class="member-list">
+          ${filtered.length ? filtered.map(m => {
+            const checked = state.logSet.has(logKey(m.id, state.selectedDate));
+            const ms = getMemberMonthStats(m.id, currentMonth);
+            const ys = getMemberAnnualStats(m.id);
+            return `
+              <div class="member-row ${checked ? 'checked' : ''}" onclick="openMemberDetailModal(${m.id})">
+                <div class="member-info" style="flex:1;">
+                  <div class="member-name-line">
+                    <span class="member-name">${escapeHtml(m.name)}</span>
+                    <span class="track-badge ${trackClass(m.level)}">${m.level}</span>
+                  </div>
+                  <div class="member-stats">
+                    ${currentMonth}월 ${ms.done}/${ms.total}일 (${ms.rate}%) · 연간 <strong>${ys.rate}%</strong>
+                  </div>
+                </div>
+                <div class="member-row-actions">
+                  <button class="icon-edit-btn" type="button" aria-label="조원 수정" onclick="event.stopPropagation(); openEditMemberModal(${m.id})">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>
+                  <button class="check-toggle-btn" type="button" aria-label="${escapeHtml(m.name)} 체크 토글" onclick="event.stopPropagation(); handleToggleMember(${m.id})">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="empty-box">조건에 맞는 조원이 없습니다.</div>`}
+        </div>
+      `;
+    }
+
+    function selectGroup(groupNo) {
+      state.selectedGroup = groupNo;
+      DataService.saveGroup(groupNo);
+      state.searchQuery = '';
+      state.statusFilter = 'all';
+      renderActiveTab();
+    }
+
+    function changeDate(delta) {
+      state.selectedDate = shiftDate(state.selectedDate, delta);
+      renderCheckTab();
+    }
+
+    function goDefaultDate() {
+      state.selectedDate = DEFAULT_DATE;
+      renderCheckTab();
+    }
+
+    function onSearchInput(val) {
+      state.searchQuery = val;
+      renderCheckTab();
+      const input = document.querySelector('#tab-check .search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setFilter(f) {
+      state.statusFilter = f;
+      renderCheckTab();
+    }
+
+    // Optimistic UI: 화면 먼저 토글 → 실패 시 롤백 + 토스트
+    async function handleToggleMember(memberId) {
+      const member = state.members.find(m => m.id === memberId);
+      if (!member) return;
+
+      const key = logKey(memberId, state.selectedDate);
+      const willCheck = !state.logSet.has(key);
+
+      if (willCheck) state.logSet.add(key);
+      else state.logSet.delete(key);
+      renderCheckTab();
+
+      try {
+        if (willCheck) await DataService.addLog(memberId, state.selectedDate);
+        else await DataService.removeLog(memberId, state.selectedDate);
+        showToast(willCheck ? `${member.name}님 체크 완료` : `${member.name}님 체크 해제`);
+      } catch (err) {
+        if (willCheck) state.logSet.delete(key);
+        else state.logSet.add(key);
+        renderCheckTab();
+        showToast('저장 실패: 다시 시도해 주세요');
+        console.error(err);
+      }
+    }
+
+    async function handleBatch(checked) {
+      const members = state.members.filter(m => Number(m.group_no) === state.selectedGroup);
+      if (!members.length) return;
+      const memberIds = members.map(m => m.id);
+      const prevStates = memberIds.map(id => [id, state.logSet.has(logKey(id, state.selectedDate))]);
+
+      memberIds.forEach(id => {
+        const key = logKey(id, state.selectedDate);
+        if (checked) state.logSet.add(key);
+        else state.logSet.delete(key);
+      });
+      renderCheckTab();
+
+      try {
+        await DataService.batchSet(memberIds, state.selectedDate, checked);
+        showToast(checked
+          ? `${state.selectedGroup}조 전체 체크 완료 (${memberIds.length}명)`
+          : `${state.selectedGroup}조 전체 체크 해제`);
+      } catch (err) {
+        prevStates.forEach(([id, wasChecked]) => {
+          const key = logKey(id, state.selectedDate);
+          if (wasChecked) state.logSet.add(key);
+          else state.logSet.delete(key);
+        });
+        renderCheckTab();
+        showToast('일괄 저장 실패: 다시 시도해 주세요');
+        console.error(err);
+      }
+    }
+
+    // =========================================================================
+    // 2. [조별 현황] 탭
+    // =========================================================================
+    function renderGroupsTab() {
+      const container = document.getElementById('tab-groups');
+      const totalDays = READING_DATES.length;
+
+      const summaries = GROUPS.map(g => {
+        const gMembers = state.members.filter(m => Number(m.group_no) === g);
+        let doneTotal = 0;
+        let todayDone = 0;
+        gMembers.forEach(m => {
+          doneTotal += getMemberAnnualStats(m.id).done;
+          if (state.logSet.has(logKey(m.id, state.selectedDate))) todayDone++;
+        });
+        const denom = gMembers.length * totalDays;
+        const avgRate = denom ? Math.round((doneTotal / denom) * 1000) / 10 : 0;
+        return { groupNo: g, count: gMembers.length, avgRate, todayDone };
+      }).sort((a, b) => b.avgRate - a.avgRate);
+
+      const medals = ['🥇', '🥈', '🥉', '4', '5'];
+
+      let detailCard = '';
+      if (state.expandedGroup) {
+        const g = state.expandedGroup;
+        const gList = state.members
+          .filter(m => Number(m.group_no) === g)
+          .map(m => {
+            const st = getMemberAnnualStats(m.id);
+            const todayDone = state.logSet.has(logKey(m.id, state.selectedDate));
+            return { ...m, ...st, todayDone };
+          })
+          .sort((a, b) => b.rate - a.rate || a.name.localeCompare(b.name));
+
+        detailCard = `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">${g}조 조원 상세 현황</div>
+                <div class="card-sub">총 ${gList.length}명 · ${formatDotDate(state.selectedDate)}</div>
+              </div>
+              <button class="go-check-btn" onclick="goCheckGroup(${g})">이 조 체크하기</button>
+            </div>
+            <div class="detail-list">
+              ${gList.map(m => `
+                <div class="detail-row" style="cursor:pointer;" onclick="openMemberDetailModal(${m.id})">
+                  <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                    <span style="font-size:14px;font-weight:700;">${escapeHtml(m.name)}</span>
+                    <span class="track-badge ${trackClass(m.level)}">${m.level}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+                    <span class="status-pill ${m.todayDone ? 'status-done' : 'status-todo'}">${m.todayDone ? '완료' : '미완료'}</span>
+                    <span style="font-size:11px;color:var(--ink-muted);min-width:34px;text-align:right;">${m.done}일</span>
+                    <span style="font-size:13px;font-weight:800;color:var(--sage-dark);min-width:44px;text-align:right;">${m.rate}%</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">조별 평균 성경읽기 참여율</div>
+              <div class="card-sub">2027년 전체(${totalDays}일) 기준 · 조를 눌러 상세 보기</div>
+            </div>
+          </div>
+          <div class="rank-list">
+            ${summaries.map((s, idx) => {
+              const selected = state.expandedGroup === s.groupNo;
+              return `
+                <button class="rank-card ${selected ? 'selected' : ''}" onclick="toggleExpandGroup(${s.groupNo})">
+                  <div class="rank-top">
+                    <div class="rank-left">
+                      <span class="rank-medal">${medals[idx]}</span>
+                      <div>
+                        <div class="rank-name">${s.groupNo}조</div>
+                        <div class="rank-meta">${s.count}명 · ${formatDotDate(state.selectedDate)} ${s.todayDone}명 완료</div>
+                      </div>
+                    </div>
+                    <span class="rank-rate">${s.avgRate}%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${s.avgRate}%; background:${idx === 0 ? 'var(--sage)' : 'rgba(47,93,70,0.68)'};"></div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        ${detailCard}
+      `;
+    }
+
+    function toggleExpandGroup(groupNo) {
+      state.expandedGroup = state.expandedGroup === groupNo ? null : groupNo;
+      renderGroupsTab();
+    }
+
+    function goCheckGroup(groupNo) {
+      state.selectedGroup = groupNo;
+      DataService.saveGroup(groupNo);
+      state.searchQuery = '';
+      state.statusFilter = 'all';
+      switchTab('check');
+    }
+
+    // =========================================================================
+    // 3. [전체 통계] 탭
+    // =========================================================================
+    function renderStatsTab() {
+      const container = document.getElementById('tab-stats');
+      const totalMembers = state.members.length;
+      const totalDays = READING_DATES.length;
+
+      let totalDoneAll = 0;
+      let todayDoneAll = 0;
+      const hall100 = [];
+      const hall90 = [];
+
+      const rows = GROUPS.map(g => {
+        const gMembers = state.members.filter(m => Number(m.group_no) === g);
+        let gDone = 0;
+        let p100 = 0;
+        let p90 = 0;
+        let pOnce = 0;
+
+        gMembers.forEach(m => {
+          const st = getMemberAnnualStats(m.id);
+          gDone += st.done;
+          if (state.logSet.has(logKey(m.id, state.selectedDate))) todayDoneAll++;
+          if (st.rate === 100) {
+            p100++;
+            hall100.push(m);
+          } else if (st.rate >= 90) {
+            p90++;
+            hall90.push(m);
+          }
+          if (st.done >= 1) pOnce++;
+        });
+
+        totalDoneAll += gDone;
+        const denom = gMembers.length * totalDays;
+        const avgRate = denom ? Math.round((gDone / denom) * 1000) / 10 : 0;
+        return { groupNo: g, count: gMembers.length, avgRate, p100, p90, pOnce };
+      });
+
+      const todayRateAll = totalMembers ? Math.round((todayDoneAll / totalMembers) * 1000) / 10 : 0;
+      const overallRate = (totalMembers * totalDays)
+        ? Math.round((totalDoneAll / (totalMembers * totalDays)) * 1000) / 10
+        : 0;
+      const sum100 = rows.reduce((a, r) => a + r.p100, 0);
+      const sum90 = rows.reduce((a, r) => a + r.p90, 0);
+      const sumOnce = rows.reduce((a, r) => a + r.pOnce, 0);
+
+      // 2027년 1월 ~ 12월 월별 성경읽기 참여율
+      const monthlyData = MONTH_DATES.map((dates, idx) => {
+        let mDone = 0;
+        state.members.forEach(m => {
+          for (let i = 0; i < dates.length; i++) {
+            if (state.logSet.has(logKey(m.id, dates[i]))) mDone++;
+          }
+        });
+        const denom = totalMembers * dates.length;
+        const rate = denom ? Math.round((mDone / denom) * 1000) / 10 : 0;
+        return { label: `${idx + 1}월`, rate };
+      });
+
+      // 인라인 SVG 막대 + 라인 그래프
+      const W = 400, H = 180, padL = 14, padR = 14, padT = 26, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const slot = plotW / 12;
+      const barW = 14;
+
+      const points = monthlyData.map((d, i) => {
+        const cx = padL + slot * i + slot / 2;
+        const y = padT + plotH - (d.rate / 100) * plotH;
+        return { ...d, cx, y, barH: (d.rate / 100) * plotH };
+      });
+      const lineD = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+      // 개별 참여율 전체 현황 필터/정렬 계산
+      const iq = state.indivSearch.trim();
+      const indivList = state.members
+        .filter(m => {
+          if (state.indivGroupFilter !== 'all' && Number(m.group_no) !== Number(state.indivGroupFilter)) return false;
+          if (iq && !m.name.includes(iq)) return false;
+          return true;
+        })
+        .map(m => ({ ...m, ...getMemberAnnualStats(m.id) }))
+        .sort((a, b) => {
+          if (state.indivSort === 'rate_asc') return a.rate - b.rate || a.name.localeCompare(b.name);
+          if (state.indivSort === 'name_asc') return a.name.localeCompare(b.name);
+          return b.rate - a.rate || a.name.localeCompare(b.name);
+        });
+
+      container.innerHTML = `
+        <!-- 상단 전체 KPI -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">전체 인원</div>
+            <div class="kpi-value">${totalMembers}명</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">오늘 참여율</div>
+            <div class="kpi-value amber">${todayRateAll}%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">연간 참여율</div>
+            <div class="kpi-value sage">${overallRate}%</div>
+          </div>
+        </div>
+
+        <!-- 조별 달성 현황 요약 표 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">조별 달성 현황 요약</div>
+            <div class="card-sub">2027년 (${totalDays}일)</div>
+          </div>
+          <div class="stats-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>조</th>
+                  <th>인원</th>
+                  <th>참여율</th>
+                  <th>100%</th>
+                  <th>90%↑</th>
+                  <th>1회↑</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td><strong>${r.groupNo}조</strong></td>
+                    <td>${r.count}명</td>
+                    <td style="font-weight:700;color:var(--sage-dark);">${r.avgRate}%</td>
+                    <td style="font-weight:700;color:var(--sage);">${r.p100}</td>
+                    <td style="font-weight:700;color:var(--amber);">${r.p90}</td>
+                    <td>${r.pOnce}</td>
+                  </tr>
+                `).join('')}
+                <tr class="row-total">
+                  <td>합계</td>
+                  <td>${totalMembers}명</td>
+                  <td>${overallRate}%</td>
+                  <td>${sum100}</td>
+                  <td>${sum90}</td>
+                  <td>${sumOnce}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2027년 1월~12월 월별 추이 SVG 막대+라인 그래프 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2027년 월별 성경읽기 참여율 추이</div>
+            <div class="card-sub">1월 ~ 12월</div>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible;">
+            ${[0, 50, 100].map(v => {
+              const gy = padT + plotH - (v / 100) * plotH;
+              return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#EAE2D6" stroke-dasharray="3 3" />`;
+            }).join('')}
+            ${points.map(p => `
+              <rect x="${(p.cx - barW / 2).toFixed(1)}" y="${p.y.toFixed(1)}" width="${barW}" height="${p.barH.toFixed(1)}" rx="4" fill="rgba(47, 93, 70, 0.2)" />
+            `).join('')}
+            <path d="${lineD}" fill="none" stroke="#2F5D46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            ${points.map(p => `
+              <circle cx="${p.cx.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#FFFFFF" stroke="#2F5D46" stroke-width="2" />
+              ${p.rate > 0 ? `<text x="${p.cx.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#234534">${Math.round(p.rate)}%</text>` : ''}
+              <text x="${p.cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#7B746B">${p.label}</text>
+            `).join('')}
+          </svg>
+        </div>
+
+        <!-- 명예의 전당: 100% 달성 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">100% 달성 명예의 전당</div>
+            <span class="status-pill status-done">${hall100.length}명</span>
+          </div>
+          <div class="chip-wrap">
+            ${hall100.length ? hall100.map(m => `
+              <span class="hall-chip c100">
+                <span class="hall-chip-group">${m.group_no}조</span>${escapeHtml(m.name)}
+              </span>
+            `).join('') : `<div class="card-sub">아직 100% 달성자가 없습니다.</div>`}
+          </div>
+        </div>
+
+        <!-- 명예의 전당: 90% 이상 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">90% 이상 달성 명단</div>
+            <span class="status-pill" style="background:var(--amber-light);color:#8F5E34;">${hall90.length}명</span>
+          </div>
+          <div class="chip-wrap">
+            ${hall90.length ? hall90.map(m => `
+              <span class="hall-chip c90">
+                <span class="hall-chip-group">${m.group_no}조</span>${escapeHtml(m.name)}
+              </span>
+            `).join('') : `<div class="card-sub">아직 90% 이상 달성자가 없습니다.</div>`}
+          </div>
+        </div>
+
+        <!-- 개별 참여율 전체 현황 -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">개별 참여율 전체 현황</div>
+              <div class="card-sub">${indivList.length}명 표시 · 항목을 눌러 월별 상세 보기</div>
+            </div>
+            <button class="add-member-btn" onclick="openAddMemberModal()">+ 조원 추가</button>
+          </div>
+          <div class="toolbar" style="margin-bottom:10px;">
+            <div class="search-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input class="search-input" id="indivSearchInput" type="text" placeholder="전체 조원 이름 검색..." value="${escapeHtml(state.indivSearch)}" oninput="onIndivSearchInput(this.value)" />
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="filter-chip ${state.indivGroupFilter === 'all' ? 'active' : ''}" style="background:${state.indivGroupFilter === 'all' ? 'var(--sage)' : 'var(--bg-subtle)'};color:${state.indivGroupFilter === 'all' ? '#fff' : 'var(--ink-muted)'};border:1px solid var(--border);" onclick="setIndivGroupFilter('all')">전체</button>
+              ${GROUPS.map(g => `
+                <button class="filter-chip ${state.indivGroupFilter === g ? 'active' : ''}" style="background:${state.indivGroupFilter === g ? 'var(--sage)' : 'var(--bg-subtle)'};color:${state.indivGroupFilter === g ? '#fff' : 'var(--ink-muted)'};border:1px solid var(--border);" onclick="setIndivGroupFilter(${g})">${g}조</button>
+              `).join('')}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="batch-btn ${state.indivSort === 'rate_desc' ? 'primary' : ''}" onclick="setIndivSort('rate_desc')">참여율 높은순</button>
+              <button class="batch-btn ${state.indivSort === 'rate_asc' ? 'primary' : ''}" onclick="setIndivSort('rate_asc')">낮은순</button>
+              <button class="batch-btn ${state.indivSort === 'name_asc' ? 'primary' : ''}" onclick="setIndivSort('name_asc')">이름순</button>
+            </div>
+          </div>
+          <div class="indiv-list">
+            ${indivList.length ? indivList.map(m => `
+              <div class="indiv-row" onclick="openMemberDetailModal(${m.id})">
+                <div style="min-width:0;flex:1;">
+                  <div class="member-name-line">
+                    <span style="font-size:14px;font-weight:700;">${escapeHtml(m.name)}</span>
+                    <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--bg-subtle);color:var(--ink-muted);">${m.group_no}조</span>
+                    <span class="track-badge ${trackClass(m.level)}">${m.level}</span>
+                  </div>
+                  <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${m.done} / ${m.total}일 완료</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <div style="text-align:right;">
+                    <div style="font-size:13px;font-weight:800;color:var(--sage-dark);line-height:1;">${m.rate}%</div>
+                    <div class="mini-track"><div class="mini-fill" style="width:${m.rate}%"></div></div>
+                  </div>
+                  <button class="icon-edit-btn" type="button" aria-label="조원 수정" onclick="event.stopPropagation(); openEditMemberModal(${m.id})">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>
+                </div>
+              </div>
+            `).join('') : `<div class="empty-box" style="padding:18px;">조건에 맞는 조원이 없습니다.</div>`}
+          </div>
+        </div>
+
+        ${!isLiveMode() ? `
+          <div class="card" style="text-align:center;">
+            <div class="card-sub" style="margin-bottom:10px;">미리보기 모드에 저장된 테스트 체크 기록을 모두 지웁니다.</div>
+            <button onclick="openResetModal()" style="padding:9px 18px;border-radius:10px;border:1px solid #F0D5CF;background:#FDF3F1;color:var(--sunday);font-size:12.5px;font-weight:700;">전체 기록 초기화 (0%로 되돌리기)</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // 기록 초기화 모달 제어 (커스텀)
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function onResetBackdropClick(e) {
+      if (e.target.id === 'resetModal') closeResetModal();
+    }
+
+    function confirmResetLogs() {
+      DataService.clearDemoLogs();
+      state.logSet.clear();
+      closeResetModal();
+      renderActiveTab();
+      showToast('모든 체크 기록이 초기화되었습니다 (0%)');
+    }
+
+    // =========================================================================
+    // 전체 통계 탭 -> 개별 참여율 전체 현황 필터/정렬 제어
+    // =========================================================================
+    function onIndivSearchInput(val) {
+      state.indivSearch = val;
+      renderStatsTab();
+      const input = document.getElementById('indivSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setIndivGroupFilter(g) {
+      state.indivGroupFilter = g;
+      renderStatsTab();
+    }
+
+    function setIndivSort(sortKey) {
+      state.indivSort = sortKey;
+      renderStatsTab();
+    }
+
+    // =========================================================================
+    // 개인 참여율 상세 모달
+    // =========================================================================
+    function openMemberDetailModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+
+      const currentMonth = parseLocalDate(state.selectedDate).getMonth() + 1;
+      const annual = getMemberAnnualStats(m.id);
+      const monthly = getMemberMonthStats(m.id, currentMonth);
+
+      const monthItems = Array.from({ length: 12 }, (_, idx) => {
+        const mm = idx + 1;
+        const ms = getMemberMonthStats(m.id, mm);
+        return `
+          <div class="month-bar-item">
+            <div class="month-bar-top">
+              <strong style="color:${mm === currentMonth ? 'var(--sage-dark)' : 'var(--ink)'};">${mm}월</strong>
+              <span style="color:var(--ink-muted);">${ms.done}/${ms.total}일 · <strong style="color:var(--sage-dark);">${ms.rate}%</strong></span>
+            </div>
+            <div class="progress-track" style="height:6px;">
+              <div class="progress-fill" style="width:${ms.rate}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('memberDetailContent').innerHTML = `
+        <div class="cal-header" style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <div class="cal-title">${escapeHtml(m.name)}</div>
+            <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg-subtle);color:var(--ink-muted);">${m.group_no}조</span>
+            <span class="track-badge ${trackClass(m.level)}">${m.level}</span>
+          </div>
+          <button class="cal-close-btn" onclick="closeMemberDetailModal()">닫기</button>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:12px;">
+          <div class="kpi-card" style="padding:10px 6px;">
+            <div class="kpi-label">연간 참여율</div>
+            <div class="kpi-value sage" style="font-size:17px;">${annual.rate}%</div>
+          </div>
+          <div class="kpi-card" style="padding:10px 6px;">
+            <div class="kpi-label">${currentMonth}월 참여율</div>
+            <div class="kpi-value amber" style="font-size:17px;">${monthly.rate}%</div>
+          </div>
+          <div class="kpi-card" style="padding:10px 6px;">
+            <div class="kpi-label">총 읽은 일수</div>
+            <div class="kpi-value" style="font-size:14px;">${annual.done}/${annual.total}일</div>
+          </div>
+        </div>
+
+        <div class="form-label" style="margin-bottom:6px;">2027년 월별 성경읽기 현황 (1월 ~ 12월)</div>
+        <div class="month-breakdown" style="margin-bottom:14px;">${monthItems}</div>
+
+        <button onclick="closeMemberDetailModal(); openEditMemberModal(${m.id});" style="width:100%;padding:11px;border-radius:12px;background:var(--sage);color:#fff;font-size:13px;font-weight:700;">
+          정보 수정하기 (조 / 트랙 변경)
+        </button>
+      `;
+
+      document.getElementById('memberDetailModal').classList.remove('hidden');
+    }
+
+    function closeMemberDetailModal() {
+      document.getElementById('memberDetailModal').classList.add('hidden');
+    }
+
+    function onMemberDetailBackdropClick(e) {
+      if (e.target.id === 'memberDetailModal') closeMemberDetailModal();
+    }
+
+    // =========================================================================
+    // 조원 추가 / 수정 / 삭제 모달
+    // =========================================================================
+    function openAddMemberModal() {
+      state.formMode = 'add';
+      state.formMemberId = null;
+      state.formName = '';
+      state.formGroup = state.selectedGroup;
+      state.formLevel = 'Light';
+      renderMemberFormModal();
+      document.getElementById('memberFormModal').classList.remove('hidden');
+    }
+
+    function openEditMemberModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      state.formMode = 'edit';
+      state.formMemberId = m.id;
+      state.formName = m.name;
+      state.formGroup = Number(m.group_no);
+      state.formLevel = m.level || 'Light';
+      renderMemberFormModal();
+      document.getElementById('memberFormModal').classList.remove('hidden');
+    }
+
+    function closeMemberFormModal() {
+      document.getElementById('memberFormModal').classList.add('hidden');
+    }
+
+    function onMemberFormBackdropClick(e) {
+      if (e.target.id === 'memberFormModal') closeMemberFormModal();
+    }
+
+    function setFormGroup(g) {
+      const nameInput = document.getElementById('memberNameInput');
+      if (nameInput) state.formName = nameInput.value;
+      state.formGroup = g;
+      renderMemberFormModal();
+    }
+
+    function setFormLevel(lv) {
+      const nameInput = document.getElementById('memberNameInput');
+      if (nameInput) state.formName = nameInput.value;
+      state.formLevel = lv;
+      renderMemberFormModal();
+    }
+
+    function trackActiveClass(lv) {
+      if (lv === 'Standard#') return 'active-StandardSharp';
+      if (lv === 'Standard') return 'active-Standard';
+      return 'active-Light';
+    }
+
+    function renderMemberFormModal() {
+      const isEdit = state.formMode === 'edit';
+      document.getElementById('memberFormContent').innerHTML = `
+        <div class="cal-title" style="margin-bottom:14px;">${isEdit ? '조원 정보 수정' : '새 조원 추가'}</div>
+
+        <div class="form-group">
+          <label class="form-label" for="memberNameInput">이름</label>
+          <input id="memberNameInput" class="modal-input" type="text" placeholder="예: 김철수" value="${escapeHtml(state.formName)}" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">소속 조</div>
+          <div class="pill-select-grid">
+            ${GROUPS.map(g => `
+              <button type="button" class="pill-option ${state.formGroup === g ? 'active' : ''}" onclick="setFormGroup(${g})">${g}조</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">트랙 / 단계</div>
+          <div class="pill-select-grid tracks">
+            ${TRACKS.map(lv => `
+              <button type="button" class="pill-option ${state.formLevel === lv ? trackActiveClass(lv) : ''}" onclick="setFormLevel('${lv}')">${lv}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
+          <button type="button" class="cal-close-btn" style="padding:11px;" onclick="closeMemberFormModal()">취소</button>
+          <button type="button" style="padding:11px;border-radius:10px;background:var(--sage);color:#fff;font-size:13px;font-weight:700;" onclick="handleSaveMember()">저장</button>
+        </div>
+
+        ${isEdit ? `
+          <div style="text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+            <button type="button" onclick="openDeleteMemberModal()" style="font-size:12px;font-weight:700;color:var(--sunday);padding:6px 12px;">조원 삭제</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function isPermError(err) {
+      if (!err) return false;
+      const msg = err.message || String(err);
+      return err.status === 401 || err.status === 403 || err.code === '42501' || msg.includes('permission denied');
+    }
+
+    function openPermSqlModal() {
+      document.getElementById('permSqlPre').textContent = MEMBER_PERM_SQL_TEXT;
+      document.getElementById('permSqlModal').classList.remove('hidden');
+    }
+
+    function closePermSqlModal() {
+      document.getElementById('permSqlModal').classList.add('hidden');
+    }
+
+    function onPermSqlBackdropClick(e) {
+      if (e.target.id === 'permSqlModal') closePermSqlModal();
+    }
+
+    function copyMemberPermSql() {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = MEMBER_PERM_SQL_TEXT;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('SQL 코드가 복사되었습니다!');
+        } catch {
+          showToast('복사에 실패했습니다. 직접 드래그해 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(MEMBER_PERM_SQL_TEXT)
+          .then(() => showToast('SQL 코드가 복사되었습니다!'))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    async function handleSaveMember() {
+      const nameInput = document.getElementById('memberNameInput');
+      const name = (nameInput ? nameInput.value : state.formName).trim();
+      if (!name) {
+        showToast('이름을 입력해 주세요');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      const payload = { group_no: state.formGroup, name, level: state.formLevel };
+
+      try {
+        if (state.formMode === 'add') {
+          const created = await DataService.addMember(payload);
+          state.members.push(created);
+          state.members.sort((a, b) => Number(a.group_no) - Number(b.group_no) || Number(a.id) - Number(b.id));
+          closeMemberFormModal();
+          renderActiveTab();
+          showToast(`${created.name}님이 ${created.group_no}조에 추가되었습니다`);
+        } else {
+          const updated = await DataService.updateMember(state.formMemberId, payload);
+          const idx = state.members.findIndex(m => m.id === state.formMemberId);
+          if (idx !== -1) state.members[idx] = updated;
+          state.members.sort((a, b) => Number(a.group_no) - Number(b.group_no) || Number(a.id) - Number(b.id));
+          closeMemberFormModal();
+          renderActiveTab();
+          showToast('정보가 수정되었습니다');
+        }
+      } catch (err) {
+        if (err && (err.status === 409 || err.code === '23505')) {
+          showToast('같은 조에 이미 동일한 이름이 있습니다.');
+        } else if (isPermError(err)) {
+          openPermSqlModal();
+        } else {
+          showToast('저장에 실패했습니다. 다시 시도해 주세요.');
+        }
+        console.error(err);
+      }
+    }
+
+    function openDeleteMemberModal() {
+      const m = state.members.find(x => x.id === state.formMemberId);
+      if (!m) return;
+      document.getElementById('deleteMemberDesc').innerHTML =
+        `<strong>${escapeHtml(m.name)}</strong> (${m.group_no}조 · ${m.level})님을 삭제합니다.<br/>체크 기록도 함께 삭제됩니다.`;
+      document.getElementById('deleteMemberModal').classList.remove('hidden');
+    }
+
+    function closeDeleteMemberModal() {
+      document.getElementById('deleteMemberModal').classList.add('hidden');
+    }
+
+    function onDeleteMemberBackdropClick(e) {
+      if (e.target.id === 'deleteMemberModal') closeDeleteMemberModal();
+    }
+
+    async function confirmDeleteMember() {
+      const targetId = state.formMemberId;
+      const m = state.members.find(x => x.id === targetId);
+      if (!targetId) return;
+
+      try {
+        await DataService.deleteMember(targetId);
+        state.members = state.members.filter(x => x.id !== targetId);
+        const prefix = `${targetId}|`;
+        Array.from(state.logSet).forEach(k => {
+          if (k.startsWith(prefix)) state.logSet.delete(k);
+        });
+        closeDeleteMemberModal();
+        closeMemberFormModal();
+        renderActiveTab();
+        showToast(`${m ? m.name + '님이 ' : ''}삭제되었습니다`);
+      } catch (err) {
+        closeDeleteMemberModal();
+        if (isPermError(err)) {
+          openPermSqlModal();
+        } else {
+          showToast('삭제에 실패했습니다. 다시 시도해 주세요.');
+        }
+        console.error(err);
+      }
+    }
+
+    // =========================================================================
+    // 앱 시작 및 스마트 오류 안내 (42501 SQL 권한 복사 카드 포함)
+    // =========================================================================
+    function copyFixSql() {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = FIX_SQL_TEXT;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('SQL 코드가 복사되었습니다!');
+        } catch {
+          showToast('복사에 실패했습니다. 직접 드래그해 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(FIX_SQL_TEXT)
+          .then(() => showToast('SQL 코드가 복사되었습니다!'))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function retryConnect() {
+      forcePreviewMode = false;
+      state.loading = true;
+      initApp();
+    }
+
+    function openPreviewMode() {
+      forcePreviewMode = true;
+      state.loading = true;
+      initApp();
+    }
+
+    async function initApp() {
+      updateModeBanner();
+      updateHeader();
+      renderActiveTab();
+
+      try {
+        const { members, logs } = await DataService.loadAll();
+        state.members = members;
+        state.logSet = new Set(logs.map(l => logKey(l.member_id, l.read_date)));
+        state.loading = false;
+        renderActiveTab();
+      } catch (err) {
+        state.loading = false;
+        const statusCode = err && err.status ? err.status : null;
+        const errCode = err && err.code ? err.code : null;
+        const errMsg = err && err.message ? err.message : String(err);
+        const isPermDenied = errCode === '42501' || errMsg.includes('permission denied for table');
+
+        if (isPermDenied) {
+          document.getElementById(`tab-${state.activeTab}`).innerHTML = `
+            <div class="empty-box" style="text-align:left;line-height:1.5;">
+              <div style="font-size:15px;font-weight:800;color:var(--sage-dark);margin-bottom:6px;text-align:center;">연결은 성공했습니다! 권한만 한 번 열어주세요</div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;text-align:center;">
+                HTML과 API 키는 정상 연결되었으나, Supabase DB에서 <strong>anon</strong> 읽기/쓰기 권한이 닫혀 있습니다.<br/>
+                <strong>SQL Editor → New query</strong>에 아래 코드를 붙여넣고 <strong>Run</strong>을 눌러주세요.
+              </div>
+              <pre style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:10.5px;line-height:1.45;color:var(--ink);overflow-x:auto;white-space:pre;margin-bottom:12px;">${escapeHtml(FIX_SQL_TEXT)}</pre>
+              <button onclick="copyFixSql()" style="width:100%;padding:11px;border-radius:12px;background:var(--amber);color:#fff;font-size:13px;font-weight:700;margin-bottom:8px;">SQL 복사하기</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button onclick="retryConnect()" style="padding:10px;border-radius:10px;background:var(--sage);color:#fff;font-size:12px;font-weight:700;">다시 시도</button>
+                <button onclick="openPreviewMode()" style="padding:10px;border-radius:10px;background:var(--bg-subtle);color:var(--ink);border:1px solid var(--border);font-size:12px;font-weight:700;">미리보기 모드로 열기</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const hint401 = statusCode === 401
+            ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF6E9;color:#8F5E34;font-size:11.5px;line-height:1.45;">
+                 <strong>401 인증 오류 힌트:</strong> Supabase 대시보드 → <em>Project Settings → API Keys</em>에서 <strong>publishable key</strong>가 잘리지 않고 끝까지 복사되었는지 다시 확인해 주세요.
+               </div>`
+            : '';
+
+          document.getElementById(`tab-${state.activeTab}`).innerHTML = `
+            <div class="empty-box" style="text-align:left;line-height:1.5;">
+              <div style="font-size:14px;font-weight:800;color:var(--ink);margin-bottom:6px;text-align:center;">데이터를 불러오지 못했습니다.</div>
+              <div style="font-size:11.5px;color:var(--sunday);background:#FDF3F1;border:1px solid #F0D5CF;border-radius:10px;padding:8px 10px;word-break:break-word;">
+                ${escapeHtml(errMsg)}
+              </div>
+              ${hint401}
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+                <button onclick="retryConnect()" style="padding:10px;border-radius:10px;background:var(--sage);color:#fff;font-size:12px;font-weight:700;">다시 시도</button>
+                <button onclick="openPreviewMode()" style="padding:10px;border-radius:10px;background:var(--bg-subtle);color:var(--ink);border:1px solid var(--border);font-size:12px;font-weight:700;">미리보기 모드로 열기</button>
+              </div>
+            </div>
+          `;
+        }
+        showToast('데이터 불러오기 실패');
+        console.error(err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
