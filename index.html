@@ -55,7 +55,6 @@
       background: none;
     }
 
-    /* 모바일 세로 프레임 */
     .app-frame {
       max-width: 480px;
       min-height: 100vh;
@@ -68,7 +67,6 @@
       padding-bottom: 86px;
     }
 
-    /* 모드 안내 배지 */
     .mode-banner {
       background: #FFF6E9;
       color: #8F5E34;
@@ -97,7 +95,6 @@
       flex-shrink: 0;
     }
 
-    /* 상단 고정 헤더 */
     .app-header {
       position: sticky;
       top: 0;
@@ -164,7 +161,6 @@
       background: var(--sage);
     }
 
-    /* 메인 콘텐츠 */
     main {
       flex: 1;
       padding: 16px;
@@ -211,7 +207,6 @@
       color: var(--ink-muted);
     }
 
-    /* 조 선택 알약 버튼 */
     .group-pills {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -240,7 +235,6 @@
       transform: scale(0.96);
     }
 
-    /* 날짜 선택기 */
     .date-bar {
       display: flex;
       align-items: center;
@@ -325,7 +319,6 @@
       border-color: var(--border);
     }
 
-    /* 주일 안내 뱃지 */
     .sunday-notice {
       background: #FDF3F1;
       border: 1px solid #F0D5CF;
@@ -339,7 +332,20 @@
       gap: 8px;
     }
 
-    /* 요약 카드 & 프로그레스 바 */
+    .reorder-notice {
+      background: var(--amber-light);
+      border: 1px solid rgba(198, 139, 89, 0.38);
+      color: #8F5E34;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .summary-top {
       display: flex;
       align-items: flex-end;
@@ -399,7 +405,6 @@
       transition: width 0.35s ease;
     }
 
-    /* 빠른 도구 바 */
     .toolbar {
       display: flex;
       flex-direction: column;
@@ -467,11 +472,12 @@
 
     .batch-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .batch-btn {
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
@@ -479,6 +485,7 @@
       background: #fff;
       color: var(--ink);
       transition: all 0.15s;
+      white-space: nowrap;
     }
 
     .batch-btn.primary {
@@ -487,11 +494,16 @@
       border-color: rgba(47, 93, 70, 0.25);
     }
 
+    .batch-btn.reorder-active {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+    }
+
     .batch-btn:active {
       transform: scale(0.95);
     }
 
-    /* 조원 체크리스트 */
     .member-list {
       display: flex;
       flex-direction: column;
@@ -520,6 +532,16 @@
       border-color: rgba(47, 93, 70, 0.35);
     }
 
+    .member-row.reordering {
+      cursor: default;
+      border-color: rgba(198, 139, 89, 0.45);
+      background: #FFFDF9;
+    }
+
+    .member-row.reordering:active {
+      transform: none;
+    }
+
     .member-info {
       display: flex;
       flex-direction: column;
@@ -538,6 +560,17 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--ink);
+    }
+
+    .order-index {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-light);
+      border-radius: 6px;
+      padding: 1px 6px;
+      min-width: 22px;
+      text-align: center;
     }
 
     .track-badge {
@@ -604,6 +637,33 @@
       flex-shrink: 0;
     }
 
+    .move-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+
+    .move-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+    }
+
+    .move-btn:not(:disabled):active {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: var(--amber);
+      transform: scale(0.93);
+    }
+
     .icon-edit-btn {
       width: 34px;
       height: 34px;
@@ -624,7 +684,7 @@
     }
 
     .add-member-btn {
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
@@ -640,7 +700,6 @@
       transform: scale(0.95);
     }
 
-    /* 개별 참여율 상세 모달 & 조원 추가/수정 모달 */
     .form-group {
       margin-bottom: 14px;
     }
@@ -779,7 +838,6 @@
       border-radius: 999px;
     }
 
-    /* 2027년 월별 캘린더 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -930,7 +988,6 @@
       font-weight: 700;
     }
 
-    /* 조별 현황 탭 */
     .rank-list {
       display: flex;
       flex-direction: column;
@@ -1045,7 +1102,6 @@
       border-bottom: none;
     }
 
-    /* 전체 통계 탭 */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1161,7 +1217,6 @@
       color: var(--ink-muted);
     }
 
-    /* 하단 고정 네비게이션 바 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1199,7 +1254,6 @@
       background: var(--sage-light);
     }
 
-    /* 토스트 */
     .toast {
       position: fixed;
       bottom: 88px;
@@ -1227,13 +1281,11 @@
 </head>
 <body>
   <div class="app-frame">
-    <!-- 모드 안내 배지 -->
     <div id="modeBanner" class="mode-banner">
       <span class="mode-dot"></span>
       <span id="modeBannerText">미리보기 모드 · Supabase 키 입력 시 실시간 연동</span>
     </div>
 
-    <!-- 상단 고정 헤더 -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
@@ -1253,14 +1305,12 @@
       </div>
     </header>
 
-    <!-- 메인 콘텐츠 -->
     <main>
       <section id="tab-check" class="tab-panel"></section>
       <section id="tab-groups" class="tab-panel hidden"></section>
       <section id="tab-stats" class="tab-panel hidden"></section>
     </main>
 
-    <!-- 하단 고정 네비게이션 바 -->
     <nav class="bottom-nav" aria-label="메인 메뉴">
       <button class="nav-item active" data-tab="check" onclick="switchTab('check')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1289,7 +1339,6 @@
     </nav>
   </div>
 
-  <!-- 2027년 월별 캘린더 모달 -->
   <div id="calendarModal" class="modal-backdrop hidden" onclick="onCalendarBackdropClick(event)">
     <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="2027년 달력 선택">
       <div class="cal-header">
@@ -1313,7 +1362,6 @@
     </div>
   </div>
 
-  <!-- 기록 초기화 확인 모달 (커스텀) -->
   <div id="resetModal" class="modal-backdrop hidden" onclick="onResetBackdropClick(event)">
     <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="기록 초기화 확인" style="max-width:340px;text-align:center;">
       <div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px;">전체 기록을 초기화할까요?</div>
@@ -1327,17 +1375,14 @@
     </div>
   </div>
 
-  <!-- 개인 참여율 상세 모달 -->
   <div id="memberDetailModal" class="modal-backdrop hidden" onclick="onMemberDetailBackdropClick(event)">
     <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="개인 참여율 상세" id="memberDetailContent"></div>
   </div>
 
-  <!-- 조원 추가 / 수정 모달 -->
   <div id="memberFormModal" class="modal-backdrop hidden" onclick="onMemberFormBackdropClick(event)">
     <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="조원 정보 관리" id="memberFormContent"></div>
   </div>
 
-  <!-- 조원 삭제 확인 모달 (커스텀) -->
   <div id="deleteMemberModal" class="modal-backdrop hidden" onclick="onDeleteMemberBackdropClick(event)">
     <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="조원 삭제 확인" style="max-width:340px;text-align:center;">
       <div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px;">정말 삭제할까요?</div>
@@ -1351,10 +1396,9 @@
     </div>
   </div>
 
-  <!-- 권한 설정 안내 모달 (members 쓰기 권한 42501 발생 시) -->
   <div id="permSqlModal" class="modal-backdrop hidden" onclick="onPermSqlBackdropClick(event)">
     <div class="calendar-modal" role="dialog" aria-modal="true" aria-label="권한 설정 안내">
-      <div style="font-size:15px;font-weight:800;color:var(--sage-dark);margin-bottom:6px;text-align:center;">조원 추가·수정 권한 설정 안내</div>
+      <div style="font-size:15px;font-weight:800;color:var(--sage-dark);margin-bottom:6px;text-align:center;">조원 추가·수정·순서변경 권한 설정 안내</div>
       <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;text-align:center;line-height:1.45;">
         Supabase DB에서 <strong>members</strong> 테이블의 쓰기(insert/update/delete) 권한이 닫혀 있습니다.<br/>
         <strong>SQL Editor → Create a new snippet</strong>에 붙여넣고 <strong>Run</strong>을 눌러주세요.
@@ -1365,31 +1409,23 @@
     </div>
   </div>
 
-  <!-- 토스트 메시지 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // =========================================================================
-    // ★ Supabase 연동 설정 (여기에 본인 프로젝트의 값만 입력하면 실시간 연동됩니다)
-    //    주의: sb_secret_... 키는 절대 넣지 말고, 공개용 publishable key만 넣으세요.
-    // =========================================================================
     const SUPABASE_URL = 'https://xfkoczhypuheqgrscpfi.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_1YibWgDsKakVtqP3ia3DBA_GrYDaOF_';
-    // =========================================================================
 
     const IS_SUPABASE_MODE =
       Boolean(SUPABASE_URL && SUPABASE_KEY) &&
       !SUPABASE_URL.includes('여기에_') &&
       !SUPABASE_KEY.includes('여기에_');
 
-    // 강제 미리보기 전환 여부 (연동 오류 시 사용자가 바로 테스트 가능)
     let forcePreviewMode = false;
 
     function isLiveMode() {
       return IS_SUPABASE_MODE && !forcePreviewMode;
     }
 
-    // 42501 권한 오류 발생 시 화면에서 바로 복사할 수 있는 SQL 스크립트
     const FIX_SQL_TEXT = `grant usage on schema public to anon;
 grant select on table public.members to anon;
 grant select, insert, delete on table public.logs to anon;
@@ -1408,7 +1444,6 @@ create policy "Allow read logs" on public.logs for select to anon using (true);
 create policy "Allow insert logs" on public.logs for insert to anon with check (true);
 create policy "Allow delete logs" on public.logs for delete to anon using (true);`;
 
-    // members 테이블 추가/수정/삭제 권한 SQL
     const MEMBER_PERM_SQL_TEXT = `grant usage on schema public to anon;
 grant select, insert, update, delete on table public.members to anon;
 grant select, insert, delete on table public.logs to anon;
@@ -1430,130 +1465,131 @@ create policy "Allow delete members" on public.members for delete to anon using 
     const TRACKS = ['Light', 'Standard', 'Standard#'];
     const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
-    // 새 버전 저장 키 (이전 테스트 데이터와 완전히 분리)
     const STORAGE_KEYS = {
       MEMBERS: 'bible_2027_clean_v1_members',
       LOGS: 'bible_2027_clean_v1_logs',
       GROUP: 'bible_2027_clean_v1_group'
     };
 
-    // 1~5조 전체 명단 (총 101명)
     const SEED_MEMBERS = [
-      // 1조 (21명)
-      { id: 1, group_no: 1, name: '김예찬', level: 'Light' },
-      { id: 2, group_no: 1, name: '조우혁', level: 'Standard' },
-      { id: 3, group_no: 1, name: '고일웅', level: 'Light' },
-      { id: 4, group_no: 1, name: '김범주', level: 'Light' },
-      { id: 5, group_no: 1, name: '김태영', level: 'Standard' },
-      { id: 6, group_no: 1, name: '박찬휘', level: 'Light' },
-      { id: 7, group_no: 1, name: '신현중', level: 'Light' },
-      { id: 8, group_no: 1, name: '오현우', level: 'Standard' },
-      { id: 9, group_no: 1, name: '윤승윤', level: 'Light' },
-      { id: 10, group_no: 1, name: '장승주', level: 'Standard#' },
-      { id: 11, group_no: 1, name: '허리재', level: 'Light' },
-      { id: 12, group_no: 1, name: '형희선', level: 'Standard' },
-      { id: 13, group_no: 1, name: '김다미', level: 'Light' },
-      { id: 14, group_no: 1, name: '김나영', level: 'Light' },
-      { id: 15, group_no: 1, name: '김서연', level: 'Light' },
-      { id: 16, group_no: 1, name: '김효정', level: 'Light' },
-      { id: 17, group_no: 1, name: '박경은', level: 'Light' },
-      { id: 18, group_no: 1, name: '이희원', level: 'Light' },
-      { id: 19, group_no: 1, name: '장하라', level: 'Standard' },
-      { id: 20, group_no: 1, name: '조 현', level: 'Light' },
-      { id: 21, group_no: 1, name: '채정은', level: 'Light' },
+      { id: 1, group_no: 1, name: '김예찬', level: 'Light', sort_order: 1 },
+      { id: 2, group_no: 1, name: '조우혁', level: 'Standard', sort_order: 2 },
+      { id: 3, group_no: 1, name: '고일웅', level: 'Light', sort_order: 3 },
+      { id: 4, group_no: 1, name: '김범주', level: 'Light', sort_order: 4 },
+      { id: 5, group_no: 1, name: '김태영', level: 'Standard', sort_order: 5 },
+      { id: 6, group_no: 1, name: '박찬휘', level: 'Light', sort_order: 6 },
+      { id: 7, group_no: 1, name: '신현중', level: 'Light', sort_order: 7 },
+      { id: 8, group_no: 1, name: '오현우', level: 'Standard', sort_order: 8 },
+      { id: 9, group_no: 1, name: '윤승윤', level: 'Light', sort_order: 9 },
+      { id: 10, group_no: 1, name: '장승주', level: 'Standard#', sort_order: 10 },
+      { id: 11, group_no: 1, name: '허리재', level: 'Light', sort_order: 11 },
+      { id: 12, group_no: 1, name: '형희선', level: 'Standard', sort_order: 12 },
+      { id: 13, group_no: 1, name: '김다미', level: 'Light', sort_order: 13 },
+      { id: 14, group_no: 1, name: '김나영', level: 'Light', sort_order: 14 },
+      { id: 15, group_no: 1, name: '김서연', level: 'Light', sort_order: 15 },
+      { id: 16, group_no: 1, name: '김효정', level: 'Light', sort_order: 16 },
+      { id: 17, group_no: 1, name: '박경은', level: 'Light', sort_order: 17 },
+      { id: 18, group_no: 1, name: '이희원', level: 'Light', sort_order: 18 },
+      { id: 19, group_no: 1, name: '장하라', level: 'Standard', sort_order: 19 },
+      { id: 20, group_no: 1, name: '조 현', level: 'Light', sort_order: 20 },
+      { id: 21, group_no: 1, name: '채정은', level: 'Light', sort_order: 21 },
 
-      // 2조 (19명)
-      { id: 22, group_no: 2, name: '구희원', level: 'Light' },
-      { id: 23, group_no: 2, name: '이생수', level: 'Standard#' },
-      { id: 24, group_no: 2, name: '김동준', level: 'Light' },
-      { id: 25, group_no: 2, name: '문성민', level: 'Light' },
-      { id: 26, group_no: 2, name: '손주찬', level: 'Light' },
-      { id: 27, group_no: 2, name: '오희망', level: 'Light' },
-      { id: 28, group_no: 2, name: '이건용', level: 'Light' },
-      { id: 29, group_no: 2, name: '주성훈', level: 'Light' },
-      { id: 30, group_no: 2, name: '이강민', level: 'Light' },
-      { id: 31, group_no: 2, name: '김미연', level: 'Light' },
-      { id: 32, group_no: 2, name: '조예은', level: 'Standard' },
-      { id: 33, group_no: 2, name: '김슬기', level: 'Standard#' },
-      { id: 34, group_no: 2, name: '김은성', level: 'Light' },
-      { id: 35, group_no: 2, name: '김정민', level: 'Light' },
-      { id: 36, group_no: 2, name: '박지효', level: 'Standard' },
-      { id: 37, group_no: 2, name: '심아영', level: 'Light' },
-      { id: 38, group_no: 2, name: '윤하은', level: 'Light' },
-      { id: 39, group_no: 2, name: '이은율', level: 'Light' },
-      { id: 40, group_no: 2, name: '이서연', level: 'Light' },
+      { id: 22, group_no: 2, name: '구희원', level: 'Light', sort_order: 1 },
+      { id: 23, group_no: 2, name: '이생수', level: 'Standard#', sort_order: 2 },
+      { id: 24, group_no: 2, name: '김동준', level: 'Light', sort_order: 3 },
+      { id: 25, group_no: 2, name: '문성민', level: 'Light', sort_order: 4 },
+      { id: 26, group_no: 2, name: '손주찬', level: 'Light', sort_order: 5 },
+      { id: 27, group_no: 2, name: '오희망', level: 'Light', sort_order: 6 },
+      { id: 28, group_no: 2, name: '이건용', level: 'Light', sort_order: 7 },
+      { id: 29, group_no: 2, name: '주성훈', level: 'Light', sort_order: 8 },
+      { id: 30, group_no: 2, name: '이강민', level: 'Light', sort_order: 9 },
+      { id: 31, group_no: 2, name: '김미연', level: 'Light', sort_order: 10 },
+      { id: 32, group_no: 2, name: '조예은', level: 'Standard', sort_order: 11 },
+      { id: 33, group_no: 2, name: '김슬기', level: 'Standard#', sort_order: 12 },
+      { id: 34, group_no: 2, name: '김은성', level: 'Light', sort_order: 13 },
+      { id: 35, group_no: 2, name: '김정민', level: 'Light', sort_order: 14 },
+      { id: 36, group_no: 2, name: '박지효', level: 'Standard', sort_order: 15 },
+      { id: 37, group_no: 2, name: '심아영', level: 'Light', sort_order: 16 },
+      { id: 38, group_no: 2, name: '윤하은', level: 'Light', sort_order: 17 },
+      { id: 39, group_no: 2, name: '이은율', level: 'Light', sort_order: 18 },
+      { id: 40, group_no: 2, name: '이서연', level: 'Light', sort_order: 19 },
 
-      // 3조 (20명)
-      { id: 41, group_no: 3, name: '안광섭', level: 'Light' },
-      { id: 42, group_no: 3, name: '장영찬', level: 'Standard' },
-      { id: 43, group_no: 3, name: '김우진', level: 'Light' },
-      { id: 44, group_no: 3, name: '김지수', level: 'Light' },
-      { id: 45, group_no: 3, name: '김현종', level: 'Light' },
-      { id: 46, group_no: 3, name: '박주안', level: 'Light' },
-      { id: 47, group_no: 3, name: '박주원', level: 'Light' },
-      { id: 48, group_no: 3, name: '윤경모', level: 'Standard' },
-      { id: 49, group_no: 3, name: '이재현', level: 'Standard' },
-      { id: 50, group_no: 3, name: '탁지원', level: 'Light' },
-      { id: 51, group_no: 3, name: '형희수', level: 'Standard' },
-      { id: 52, group_no: 3, name: '유민지', level: 'Light' },
-      { id: 53, group_no: 3, name: '김단비', level: 'Light' },
-      { id: 54, group_no: 3, name: '김수아', level: 'Standard' },
-      { id: 55, group_no: 3, name: '박채원', level: 'Light' },
-      { id: 56, group_no: 3, name: '이가원', level: 'Light' },
-      { id: 57, group_no: 3, name: '이금희', level: 'Light' },
-      { id: 58, group_no: 3, name: '정다희', level: 'Standard' },
-      { id: 59, group_no: 3, name: '조하영', level: 'Light' },
-      { id: 60, group_no: 3, name: '송혜원', level: 'Light' },
+      { id: 41, group_no: 3, name: '안광섭', level: 'Light', sort_order: 1 },
+      { id: 42, group_no: 3, name: '장영찬', level: 'Standard', sort_order: 2 },
+      { id: 43, group_no: 3, name: '김우진', level: 'Light', sort_order: 3 },
+      { id: 44, group_no: 3, name: '김지수', level: 'Light', sort_order: 4 },
+      { id: 45, group_no: 3, name: '김현종', level: 'Light', sort_order: 5 },
+      { id: 46, group_no: 3, name: '박주안', level: 'Light', sort_order: 6 },
+      { id: 47, group_no: 3, name: '박주원', level: 'Light', sort_order: 7 },
+      { id: 48, group_no: 3, name: '윤경모', level: 'Standard', sort_order: 8 },
+      { id: 49, group_no: 3, name: '이재현', level: 'Standard', sort_order: 9 },
+      { id: 50, group_no: 3, name: '탁지원', level: 'Light', sort_order: 10 },
+      { id: 51, group_no: 3, name: '형희수', level: 'Standard', sort_order: 11 },
+      { id: 52, group_no: 3, name: '유민지', level: 'Light', sort_order: 12 },
+      { id: 53, group_no: 3, name: '김단비', level: 'Light', sort_order: 13 },
+      { id: 54, group_no: 3, name: '김수아', level: 'Standard', sort_order: 14 },
+      { id: 55, group_no: 3, name: '박채원', level: 'Light', sort_order: 15 },
+      { id: 56, group_no: 3, name: '이가원', level: 'Light', sort_order: 16 },
+      { id: 57, group_no: 3, name: '이금희', level: 'Light', sort_order: 17 },
+      { id: 58, group_no: 3, name: '정다희', level: 'Standard', sort_order: 18 },
+      { id: 59, group_no: 3, name: '조하영', level: 'Light', sort_order: 19 },
+      { id: 60, group_no: 3, name: '송혜원', level: 'Light', sort_order: 20 },
 
-      // 4조 (20명)
-      { id: 61, group_no: 4, name: '김하늘', level: 'Standard#' },
-      { id: 62, group_no: 4, name: '김찬주', level: 'Standard#' },
-      { id: 63, group_no: 4, name: '김지환', level: 'Light' },
-      { id: 64, group_no: 4, name: '김하민(B)', level: 'Light' },
-      { id: 65, group_no: 4, name: '박환희', level: 'Light' },
-      { id: 66, group_no: 4, name: '심의현', level: 'Light' },
-      { id: 67, group_no: 4, name: '이재경', level: 'Light' },
-      { id: 68, group_no: 4, name: '염승진', level: 'Light' },
-      { id: 69, group_no: 4, name: '장민우', level: 'Light' },
-      { id: 70, group_no: 4, name: '강채호', level: 'Standard' },
-      { id: 71, group_no: 4, name: '조은해', level: 'Light' },
-      { id: 72, group_no: 4, name: '김보람', level: 'Standard' },
-      { id: 73, group_no: 4, name: '김시은', level: 'Light' },
-      { id: 74, group_no: 4, name: '송하영', level: 'Light' },
-      { id: 75, group_no: 4, name: '신해윤', level: 'Light' },
-      { id: 76, group_no: 4, name: '심수현', level: 'Light' },
-      { id: 77, group_no: 4, name: '이고은', level: 'Standard' },
-      { id: 78, group_no: 4, name: '이현지', level: 'Light' },
-      { id: 79, group_no: 4, name: '정수민', level: 'Light' },
-      { id: 80, group_no: 4, name: '허정인', level: 'Light' },
+      { id: 61, group_no: 4, name: '김하늘', level: 'Standard#', sort_order: 1 },
+      { id: 62, group_no: 4, name: '김찬주', level: 'Standard#', sort_order: 2 },
+      { id: 63, group_no: 4, name: '김지환', level: 'Light', sort_order: 3 },
+      { id: 64, group_no: 4, name: '김하민(B)', level: 'Light', sort_order: 4 },
+      { id: 65, group_no: 4, name: '박환희', level: 'Light', sort_order: 5 },
+      { id: 66, group_no: 4, name: '심의현', level: 'Light', sort_order: 6 },
+      { id: 67, group_no: 4, name: '이재경', level: 'Light', sort_order: 7 },
+      { id: 68, group_no: 4, name: '염승진', level: 'Light', sort_order: 8 },
+      { id: 69, group_no: 4, name: '장민우', level: 'Light', sort_order: 9 },
+      { id: 70, group_no: 4, name: '강채호', level: 'Standard', sort_order: 10 },
+      { id: 71, group_no: 4, name: '조은해', level: 'Light', sort_order: 11 },
+      { id: 72, group_no: 4, name: '김보람', level: 'Standard', sort_order: 12 },
+      { id: 73, group_no: 4, name: '김시은', level: 'Light', sort_order: 13 },
+      { id: 74, group_no: 4, name: '송하영', level: 'Light', sort_order: 14 },
+      { id: 75, group_no: 4, name: '신해윤', level: 'Light', sort_order: 15 },
+      { id: 76, group_no: 4, name: '심수현', level: 'Light', sort_order: 16 },
+      { id: 77, group_no: 4, name: '이고은', level: 'Standard', sort_order: 17 },
+      { id: 78, group_no: 4, name: '이현지', level: 'Light', sort_order: 18 },
+      { id: 79, group_no: 4, name: '정수민', level: 'Light', sort_order: 19 },
+      { id: 80, group_no: 4, name: '허정인', level: 'Light', sort_order: 20 },
 
-      // 5조 (21명)
-      { id: 81, group_no: 5, name: '박상인', level: 'Standard' },
-      { id: 82, group_no: 5, name: '전요한', level: 'Standard#' },
-      { id: 83, group_no: 5, name: '김도언', level: 'Light' },
-      { id: 84, group_no: 5, name: '김 준', level: 'Light' },
-      { id: 85, group_no: 5, name: '신지언', level: 'Light' },
-      { id: 86, group_no: 5, name: '이지민', level: 'Light' },
-      { id: 87, group_no: 5, name: '이현민', level: 'Light' },
-      { id: 88, group_no: 5, name: '임도혁', level: 'Light' },
-      { id: 89, group_no: 5, name: '이강우', level: 'Light' },
-      { id: 90, group_no: 5, name: '장도혁', level: 'Light' },
-      { id: 91, group_no: 5, name: '남혜지', level: 'Standard' },
-      { id: 92, group_no: 5, name: '이다은', level: 'Standard' },
-      { id: 93, group_no: 5, name: '강여은', level: 'Light' },
-      { id: 94, group_no: 5, name: '고희진', level: 'Light' },
-      { id: 95, group_no: 5, name: '김하민(S)', level: 'Light' },
-      { id: 96, group_no: 5, name: '김하영', level: 'Light' },
-      { id: 97, group_no: 5, name: '박혜민', level: 'Light' },
-      { id: 98, group_no: 5, name: '심민영', level: 'Light' },
-      { id: 99, group_no: 5, name: '이세은', level: 'Light' },
-      { id: 100, group_no: 5, name: '최하은', level: 'Light' },
-      { id: 101, group_no: 5, name: '함지혜', level: 'Light' }
+      { id: 81, group_no: 5, name: '박상인', level: 'Standard', sort_order: 1 },
+      { id: 82, group_no: 5, name: '전요한', level: 'Standard#', sort_order: 2 },
+      { id: 83, group_no: 5, name: '김도언', level: 'Light', sort_order: 3 },
+      { id: 84, group_no: 5, name: '김 준', level: 'Light', sort_order: 4 },
+      { id: 85, group_no: 5, name: '신지언', level: 'Light', sort_order: 5 },
+      { id: 86, group_no: 5, name: '이지민', level: 'Light', sort_order: 6 },
+      { id: 87, group_no: 5, name: '이현민', level: 'Light', sort_order: 7 },
+      { id: 88, group_no: 5, name: '임도혁', level: 'Light', sort_order: 8 },
+      { id: 89, group_no: 5, name: '이강우', level: 'Light', sort_order: 9 },
+      { id: 90, group_no: 5, name: '장도혁', level: 'Light', sort_order: 10 },
+      { id: 91, group_no: 5, name: '남혜지', level: 'Standard', sort_order: 11 },
+      { id: 92, group_no: 5, name: '이다은', level: 'Standard', sort_order: 12 },
+      { id: 93, group_no: 5, name: '강여은', level: 'Light', sort_order: 13 },
+      { id: 94, group_no: 5, name: '고희진', level: 'Light', sort_order: 14 },
+      { id: 95, group_no: 5, name: '김하민(S)', level: 'Light', sort_order: 15 },
+      { id: 96, group_no: 5, name: '김하영', level: 'Light', sort_order: 16 },
+      { id: 97, group_no: 5, name: '박혜민', level: 'Light', sort_order: 17 },
+      { id: 98, group_no: 5, name: '심민영', level: 'Light', sort_order: 18 },
+      { id: 99, group_no: 5, name: '이세은', level: 'Light', sort_order: 19 },
+      { id: 100, group_no: 5, name: '최하은', level: 'Light', sort_order: 20 },
+      { id: 101, group_no: 5, name: '함지혜', level: 'Light', sort_order: 21 }
     ];
 
-    // =========================================================================
-    // 2027년 날짜 유틸
-    // =========================================================================
+    function sortMembersList(list) {
+      return list.sort((a, b) => {
+        const gDiff = Number(a.group_no) - Number(b.group_no);
+        if (gDiff !== 0) return gDiff;
+        const sa = a.sort_order != null ? Number(a.sort_order) : 9999;
+        const sb = b.sort_order != null ? Number(b.sort_order) : 9999;
+        if (sa !== sb) return sa - sb;
+        return Number(a.id) - Number(b.id);
+      });
+    }
+
     function formatDate(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -1587,21 +1623,18 @@ create policy "Allow delete members" on public.members for delete to anon using 
       return next;
     }
 
-    // 2027-01-01 ~ 2027-12-31 월~토 전체 배열 (일요일 52일 제외 총 313일)
     function buildReadingDates() {
       const dates = [];
       const cur = parseLocalDate(PROJECT_START);
       const end = parseLocalDate(PROJECT_END);
       while (cur <= end) {
-        if (cur.getDay() !== 0) {
-          dates.push(formatDate(cur));
-        }
+        if (cur.getDay() !== 0) dates.push(formatDate(cur));
         cur.setDate(cur.getDate() + 1);
       }
       return dates;
     }
 
-    const READING_DATES = buildReadingDates(); // 313일
+    const READING_DATES = buildReadingDates();
     const MONTH_DATES = Array.from({ length: 12 }, (_, idx) => {
       const prefix = `${PROJECT_YEAR}-${String(idx + 1).padStart(2, '0')}-`;
       return READING_DATES.filter(d => d.startsWith(prefix));
@@ -1611,13 +1644,8 @@ create policy "Allow delete members" on public.members for delete to anon using 
     const IS_IN_2027 = REAL_TODAY_STR >= PROJECT_START && REAL_TODAY_STR <= PROJECT_END;
     const DEFAULT_DATE = IS_IN_2027 ? REAL_TODAY_STR : PROJECT_START;
 
-    // =========================================================================
-    // DataService : Supabase REST API / Local 데모 모드 자동 전환
-    // =========================================================================
     const DataService = (() => {
       const baseUrl = SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
-      // sb_publishable_... 키는 JWT가 아니므로 Authorization: Bearer 없이 apikey만 전송
-      // (레거시 JWT anon 키 'eyJ...' 인 경우에만 Authorization 헤더 포함)
       const headers = {
         apikey: SUPABASE_KEY,
         'Content-Type': 'application/json'
@@ -1626,7 +1654,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
         headers.Authorization = `Bearer ${SUPABASE_KEY}`;
       }
 
-      // Supabase JSON 에러 응답 파싱 헬퍼
       async function createHttpError(prefix, res) {
         let detail = res.statusText || '';
         let code = null;
@@ -1648,7 +1675,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
         return err;
       }
 
-      // 완전 초기 상태(빈 배열)로 시작 — 가상/데모 체크 기록을 절대 자동 생성하지 않음
       function getDemoLogs() {
         try {
           const saved = localStorage.getItem(STORAGE_KEYS.LOGS);
@@ -1671,10 +1697,10 @@ create policy "Allow delete members" on public.members for delete to anon using 
           const saved = localStorage.getItem(STORAGE_KEYS.MEMBERS);
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed) && parsed.length > 0) return sortMembersList(parsed);
           }
         } catch {}
-        return SEED_MEMBERS.slice();
+        return sortMembersList(SEED_MEMBERS.slice());
       }
 
       function saveDemoMembers(members) {
@@ -1693,7 +1719,7 @@ create policy "Allow delete members" on public.members for delete to anon using 
           }
 
           const [mRes, lRes] = await Promise.all([
-            fetch(`${baseUrl}/rest/v1/members?select=id,group_no,name,level&order=group_no.asc,id.asc`, { headers }),
+            fetch(`${baseUrl}/rest/v1/members?select=id,group_no,name,level,sort_order&order=group_no.asc,sort_order.asc,id.asc`, { headers }),
             fetch(`${baseUrl}/rest/v1/logs?select=id,member_id,read_date,checked_at&read_date=gte.${PROJECT_START}&read_date=lte.${PROJECT_END}&limit=50000`, { headers })
           ]);
 
@@ -1701,10 +1727,10 @@ create policy "Allow delete members" on public.members for delete to anon using 
           if (!lRes.ok) throw await createHttpError('logs 조회 실패', lRes);
 
           const [members, logs] = await Promise.all([mRes.json(), lRes.json()]);
-          return { members, logs };
+          return { members: sortMembersList(members), logs };
         },
 
-        async addMember({ group_no, name, level }) {
+        async addMember({ group_no, name, level, sort_order }) {
           if (!isLiveMode()) {
             const members = getDemoMembers();
             if (members.some(m => Number(m.group_no) === Number(group_no) && m.name === name)) {
@@ -1714,7 +1740,7 @@ create policy "Allow delete members" on public.members for delete to anon using 
               throw err;
             }
             const nextId = members.reduce((max, m) => Math.max(max, Number(m.id) || 0), 0) + 1;
-            const created = { id: nextId, group_no: Number(group_no), name, level };
+            const created = { id: nextId, group_no: Number(group_no), name, level, sort_order };
             members.push(created);
             saveDemoMembers(members);
             return created;
@@ -1723,7 +1749,7 @@ create policy "Allow delete members" on public.members for delete to anon using 
           const res = await fetch(`${baseUrl}/rest/v1/members`, {
             method: 'POST',
             headers: { ...headers, Prefer: 'return=representation' },
-            body: JSON.stringify({ group_no: Number(group_no), name, level })
+            body: JSON.stringify({ group_no: Number(group_no), name, level, sort_order })
           });
           if (!res.ok) throw await createHttpError('조원 추가 실패', res);
           const rows = await res.json();
@@ -1754,6 +1780,28 @@ create policy "Allow delete members" on public.members for delete to anon using 
           if (!res.ok) throw await createHttpError('조원 수정 실패', res);
           const rows = await res.json();
           return Array.isArray(rows) ? rows[0] : rows;
+        },
+
+        async updateMemberOrders(updates) {
+          if (!isLiveMode()) {
+            const members = getDemoMembers();
+            const map = new Map(updates.map(u => [u.id, u.sort_order]));
+            members.forEach(m => {
+              if (map.has(m.id)) m.sort_order = map.get(m.id);
+            });
+            saveDemoMembers(members);
+            return true;
+          }
+
+          for (const u of updates) {
+            const res = await fetch(`${baseUrl}/rest/v1/members?id=eq.${encodeURIComponent(u.id)}`, {
+              method: 'PATCH',
+              headers,
+              body: JSON.stringify({ sort_order: u.sort_order })
+            });
+            if (!res.ok) throw await createHttpError('순서 저장 실패', res);
+          }
+          return true;
         },
 
         async deleteMember(id) {
@@ -1848,69 +1896,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
           return true;
         },
 
-        async removeLog(memberId, date) {
-          if (!isLiveMode()) {
-            saveDemoLogs(getDemoLogs().filter(l => !(l.member_id === memberId && l.read_date === date)));
-            return true;
-          }
-
-          const res = await fetch(
-            `${baseUrl}/rest/v1/logs?member_id=eq.${encodeURIComponent(memberId)}&read_date=eq.${encodeURIComponent(date)}`,
-            { method: 'DELETE', headers }
-          );
-          if (!res.ok) {
-            const errText = await res.text().catch(() => '');
-            throw new Error(`체크 해제 실패 (${res.status}): ${errText || res.statusText}`);
-          }
-          return true;
-        },
-
-        async batchSet(memberIds, date, checked) {
-          if (!isLiveMode()) {
-            let logs = getDemoLogs();
-            const idSet = new Set(memberIds);
-            if (checked) {
-              const existing = new Set(logs.filter(l => l.read_date === date).map(l => l.member_id));
-              memberIds.forEach(id => {
-                if (!existing.has(id)) {
-                  logs.push({ member_id: id, read_date: date, checked_at: new Date().toISOString() });
-                }
-              });
-            } else {
-              logs = logs.filter(l => !(l.read_date === date && idSet.has(l.member_id)));
-            }
-            saveDemoLogs(logs);
-            return true;
-          }
-
-          if (checked) {
-            const payload = memberIds.map(id => ({
-              member_id: id,
-              read_date: date,
-              checked_at: new Date().toISOString()
-            }));
-            const res = await fetch(`${baseUrl}/rest/v1/logs`, {
-              method: 'POST',
-              headers: { ...headers, Prefer: 'resolution=ignore-duplicates' },
-              body: JSON.stringify(payload)
-            });
-            if (!res.ok) {
-              const errText = await res.text().catch(() => '');
-              throw new Error(`전체 체크 실패 (${res.status}): ${errText || res.statusText}`);
-            }
-          } else {
-            const res = await fetch(
-              `${baseUrl}/rest/v1/logs?read_date=eq.${encodeURIComponent(date)}&member_id=in.(${memberIds.join(',')})`,
-              { method: 'DELETE', headers }
-            );
-            if (!res.ok) {
-              const errText = await res.text().catch(() => '');
-              throw new Error(`전체 해제 실패 (${res.status}): ${errText || res.statusText}`);
-            }
-          }
-          return true;
-        },
-
         getSavedGroup() {
           const g = Number(localStorage.getItem(STORAGE_KEYS.GROUP));
           return GROUPS.includes(g) ? g : 1;
@@ -1928,26 +1913,23 @@ create policy "Allow delete members" on public.members for delete to anon using 
       };
     })();
 
-    // =========================================================================
-    // 앱 상태
-    // =========================================================================
     const state = {
       activeTab: 'check',
       selectedGroup: DataService.getSavedGroup(),
       selectedDate: DEFAULT_DATE,
-      calendarMonth: parseLocalDate(DEFAULT_DATE).getMonth() + 1, // 1~12
+      calendarMonth: parseLocalDate(DEFAULT_DATE).getMonth() + 1,
       searchQuery: '',
-      statusFilter: 'all', // 'all' | 'todo' | 'done'
+      statusFilter: 'all',
+      reorderMode: false,
+      isMoving: false,
       expandedGroup: null,
       loading: true,
       members: [],
-      logSet: new Set(), // `${member_id}|${read_date}`
-      // 전체 통계 -> 개별 참여율 전체 현황 필터/정렬
+      logSet: new Set(),
       indivSearch: '',
-      indivGroupFilter: 'all', // 'all' | 1..5
-      indivSort: 'rate_desc', // 'rate_desc' | 'rate_asc' | 'name_asc'
-      // 조원 추가/수정 모달 임시 상태
-      formMode: 'add', // 'add' | 'edit'
+      indivGroupFilter: 'all',
+      indivSort: 'rate_desc',
+      formMode: 'add',
       formMemberId: null,
       formName: '',
       formGroup: 1,
@@ -1980,7 +1962,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
-    // 2027년 전체(월~토 313일) 기준 누적 참여율 또는 현재 선택월 기준 계산
     function getMemberAnnualStats(memberId) {
       let done = 0;
       for (let i = 0; i < READING_DATES.length; i++) {
@@ -1991,7 +1972,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       return { done, total, rate };
     }
 
-    // 선택한 날짜가 속한 달의 참여율
     function getMemberMonthStats(memberId, month1to12) {
       const dates = MONTH_DATES[month1to12 - 1];
       let done = 0;
@@ -2003,9 +1983,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       return { done, total, rate };
     }
 
-    // =========================================================================
-    // 2027년 월별 캘린더 모달 제어
-    // =========================================================================
     function openCalendarModal() {
       state.calendarMonth = parseLocalDate(state.selectedDate).getMonth() + 1;
       renderCalendarModal();
@@ -2050,10 +2027,9 @@ create policy "Allow delete members" on public.members for delete to anon using 
       }).join('');
 
       const firstDay = new Date(PROJECT_YEAR, m - 1, 1);
-      const startWeekday = firstDay.getDay(); // 0(일)~6(토)
+      const startWeekday = firstDay.getDay();
       const daysInMonth = new Date(PROJECT_YEAR, m, 0).getDate();
 
-      // 현재 선택된 조에서 체크 기록이 있는 날짜 확인
       const groupMemberIds = state.members
         .filter(mem => Number(mem.group_no) === state.selectedGroup)
         .map(mem => mem.id);
@@ -2083,9 +2059,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       document.getElementById('calGrid').innerHTML = cells;
     }
 
-    // =========================================================================
-    // 초기화 및 네비게이션
-    // =========================================================================
     function updateModeBanner() {
       const banner = document.getElementById('modeBanner');
       const text = document.getElementById('modeBannerText');
@@ -2104,6 +2077,7 @@ create policy "Allow delete members" on public.members for delete to anon using 
 
     function switchTab(tab) {
       state.activeTab = tab;
+      if (tab !== 'check') state.reorderMode = false;
       ['check', 'groups', 'stats'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
@@ -2126,9 +2100,59 @@ create policy "Allow delete members" on public.members for delete to anon using 
       else renderStatsTab();
     }
 
-    // =========================================================================
-    // 1. [조원 체크] 탭
-    // =========================================================================
+    function toggleReorderMode() {
+      state.reorderMode = !state.reorderMode;
+      if (state.reorderMode) {
+        state.searchQuery = '';
+        state.statusFilter = 'all';
+      }
+      renderCheckTab();
+    }
+
+    async function moveMember(memberId, direction) {
+      if (state.isMoving) return;
+      const groupMembers = state.members.filter(m => Number(m.group_no) === state.selectedGroup);
+      const idx = groupMembers.findIndex(m => m.id === memberId);
+      const targetIdx = idx + direction;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= groupMembers.length) return;
+
+      // 현재 순서대로 1..N 정규화한 뒤 두 조원 자리 교환
+      const snapshot = groupMembers.map(m => ({ id: m.id, sort_order: m.sort_order }));
+      const reordered = groupMembers.slice();
+      const temp = reordered[idx];
+      reordered[idx] = reordered[targetIdx];
+      reordered[targetIdx] = temp;
+
+      const updates = reordered.map((m, i) => ({ id: m.id, sort_order: i + 1 }));
+      const updateMap = new Map(updates.map(u => [u.id, u.sort_order]));
+
+      state.members.forEach(m => {
+        if (updateMap.has(m.id)) m.sort_order = updateMap.get(m.id);
+      });
+      sortMembersList(state.members);
+      renderCheckTab();
+
+      state.isMoving = true;
+      try {
+        await DataService.updateMemberOrders(updates);
+      } catch (err) {
+        const snapMap = new Map(snapshot.map(s => [s.id, s.sort_order]));
+        state.members.forEach(m => {
+          if (snapMap.has(m.id)) m.sort_order = snapMap.get(m.id);
+        });
+        sortMembersList(state.members);
+        renderCheckTab();
+        if (isPermError(err)) {
+          openPermSqlModal();
+        } else {
+          showToast('순서 저장 실패: sort_order 컬럼을 확인해 주세요');
+        }
+        console.error(err);
+      } finally {
+        state.isMoving = false;
+      }
+    }
+
     function renderCheckTab() {
       const container = document.getElementById('tab-check');
       const members = state.members.filter(m => Number(m.group_no) === state.selectedGroup);
@@ -2142,23 +2166,23 @@ create policy "Allow delete members" on public.members for delete to anon using 
       const currentMonth = parseLocalDate(state.selectedDate).getMonth() + 1;
 
       const q = state.searchQuery.trim();
-      const filtered = members.filter(m => {
-        const isDone = state.logSet.has(logKey(m.id, state.selectedDate));
-        if (q && !m.name.includes(q)) return false;
-        if (state.statusFilter === 'done' && !isDone) return false;
-        if (state.statusFilter === 'todo' && isDone) return false;
-        return true;
-      });
+      const filtered = state.reorderMode
+        ? members
+        : members.filter(m => {
+            const isDone = state.logSet.has(logKey(m.id, state.selectedDate));
+            if (q && !m.name.includes(q)) return false;
+            if (state.statusFilter === 'done' && !isDone) return false;
+            if (state.statusFilter === 'todo' && isDone) return false;
+            return true;
+          });
 
       container.innerHTML = `
-        <!-- 조 선택 알약 버튼 -->
         <div class="group-pills" role="tablist" aria-label="조 선택">
           ${GROUPS.map(g => `
             <button class="group-pill ${state.selectedGroup === g ? 'active' : ''}" onclick="selectGroup(${g})">${g}조</button>
           `).join('')}
         </div>
 
-        <!-- 2027년 날짜 이동 & 달력 모달 버튼 -->
         <div class="date-bar">
           <button class="date-nav-btn" aria-label="이전 날짜" onclick="changeDate(-1)" ${state.selectedDate <= PROJECT_START ? 'disabled' : ''}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -2182,49 +2206,73 @@ create policy "Allow delete members" on public.members for delete to anon using 
           </div>
         ` : ''}
 
-        <!-- 요약 카드 -->
-        <div class="card">
-          <div class="summary-top">
-            <div>
-              <div class="summary-label">${state.selectedGroup}조 완료 인원</div>
-              <div class="summary-count">${doneCount} <span>/ ${totalCount}명</span></div>
+        ${state.reorderMode ? `
+          <div class="reorder-notice">
+            <span>▲ / ▼ 버튼으로 조원 순서를 바꾸세요.</span>
+            <button class="batch-btn reorder-active" onclick="toggleReorderMode()">완료</button>
+          </div>
+        ` : `
+          <div class="card">
+            <div class="summary-top">
+              <div>
+                <div class="summary-label">${state.selectedGroup}조 완료 인원</div>
+                <div class="summary-count">${doneCount} <span>/ ${totalCount}명</span></div>
+              </div>
+              <div class="summary-rate">
+                <div class="summary-label">성경읽기 참여율</div>
+                <div><span class="summary-rate-num">${todayRate}</span><span class="summary-rate-unit">%</span></div>
+              </div>
             </div>
-            <div class="summary-rate">
-              <div class="summary-label">성경읽기 참여율</div>
-              <div><span class="summary-rate-num">${todayRate}</span><span class="summary-rate-unit">%</span></div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${todayRate}%"></div>
             </div>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${todayRate}%"></div>
-          </div>
-        </div>
 
-        <!-- 검색 · 필터 · 일괄 체크 -->
-        <div class="toolbar">
-          <div class="search-wrap">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input class="search-input" type="text" placeholder="조원 이름 검색..." value="${escapeHtml(state.searchQuery)}" oninput="onSearchInput(this.value)" />
-          </div>
-          <div class="toolbar-row">
-            <div class="filter-chips">
-              <button class="filter-chip ${state.statusFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">전체</button>
-              <button class="filter-chip ${state.statusFilter === 'todo' ? 'active' : ''}" onclick="setFilter('todo')">미완료</button>
-              <button class="filter-chip ${state.statusFilter === 'done' ? 'active' : ''}" onclick="setFilter('done')">완료</button>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input class="search-input" type="text" placeholder="조원 이름 검색..." value="${escapeHtml(state.searchQuery)}" oninput="onSearchInput(this.value)" />
             </div>
-            <div class="batch-actions">
-              <button class="add-member-btn" onclick="openAddMemberModal()">+ 조원 추가</button>
-              <button class="batch-btn primary" onclick="handleBatch(true)">전체 체크</button>
-              <button class="batch-btn" onclick="handleBatch(false)">전체 해제</button>
+            <div class="toolbar-row">
+              <div class="filter-chips">
+                <button class="filter-chip ${state.statusFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">전체</button>
+                <button class="filter-chip ${state.statusFilter === 'todo' ? 'active' : ''}" onclick="setFilter('todo')">미완료</button>
+                <button class="filter-chip ${state.statusFilter === 'done' ? 'active' : ''}" onclick="setFilter('done')">완료</button>
+              </div>
+              <div class="batch-actions">
+                <button class="batch-btn" onclick="toggleReorderMode()">순서 변경</button>
+                <button class="add-member-btn" onclick="openAddMemberModal()">+ 조원 추가</button>
+                <button class="batch-btn primary" onclick="handleBatch(true)">전체 체크</button>
+                <button class="batch-btn" onclick="handleBatch(false)">전체 해제</button>
+              </div>
             </div>
           </div>
-        </div>
+        `}
 
-        <!-- 조원 체크리스트 -->
         <div class="member-list">
-          ${filtered.length ? filtered.map(m => {
+          ${filtered.length ? filtered.map((m, idx) => {
             const checked = state.logSet.has(logKey(m.id, state.selectedDate));
             const ms = getMemberMonthStats(m.id, currentMonth);
             const ys = getMemberAnnualStats(m.id);
+
+            if (state.reorderMode) {
+              return `
+                <div class="member-row reordering">
+                  <div class="member-info" style="flex:1;">
+                    <div class="member-name-line">
+                      <span class="order-index">${idx + 1}</span>
+                      <span class="member-name">${escapeHtml(m.name)}</span>
+                      <span class="track-badge ${trackClass(m.level)}">${m.level}</span>
+                    </div>
+                  </div>
+                  <div class="member-row-actions">
+                    <button class="move-btn" type="button" aria-label="위로 이동" onclick="moveMember(${m.id}, -1)" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                    <button class="move-btn" type="button" aria-label="아래로 이동" onclick="moveMember(${m.id}, 1)" ${idx === filtered.length - 1 ? 'disabled' : ''}>▼</button>
+                  </div>
+                </div>
+              `;
+            }
+
             return `
               <div class="member-row ${checked ? 'checked' : ''}" onclick="openMemberDetailModal(${m.id})">
                 <div class="member-info" style="flex:1;">
@@ -2284,7 +2332,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       renderCheckTab();
     }
 
-    // Optimistic UI: 화면 먼저 토글 → 실패 시 롤백 + 토스트
     async function handleToggleMember(memberId) {
       const member = state.members.find(m => m.id === memberId);
       if (!member) return;
@@ -2339,9 +2386,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       }
     }
 
-    // =========================================================================
-    // 2. [조별 현황] 탭
-    // =========================================================================
     function renderGroupsTab() {
       const container = document.getElementById('tab-groups');
       const totalDays = READING_DATES.length;
@@ -2446,12 +2490,10 @@ create policy "Allow delete members" on public.members for delete to anon using 
       DataService.saveGroup(groupNo);
       state.searchQuery = '';
       state.statusFilter = 'all';
+      state.reorderMode = false;
       switchTab('check');
     }
 
-    // =========================================================================
-    // 3. [전체 통계] 탭
-    // =========================================================================
     function renderStatsTab() {
       const container = document.getElementById('tab-stats');
       const totalMembers = state.members.length;
@@ -2497,7 +2539,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       const sum90 = rows.reduce((a, r) => a + r.p90, 0);
       const sumOnce = rows.reduce((a, r) => a + r.pOnce, 0);
 
-      // 2027년 1월 ~ 12월 월별 성경읽기 참여율
       const monthlyData = MONTH_DATES.map((dates, idx) => {
         let mDone = 0;
         state.members.forEach(m => {
@@ -2510,7 +2551,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
         return { label: `${idx + 1}월`, rate };
       });
 
-      // 인라인 SVG 막대 + 라인 그래프
       const W = 400, H = 180, padL = 14, padR = 14, padT = 26, padB = 34;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
@@ -2524,7 +2564,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       });
       const lineD = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
-      // 개별 참여율 전체 현황 필터/정렬 계산
       const iq = state.indivSearch.trim();
       const indivList = state.members
         .filter(m => {
@@ -2540,7 +2579,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
         });
 
       container.innerHTML = `
-        <!-- 상단 전체 KPI -->
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">전체 인원</div>
@@ -2556,7 +2594,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
           </div>
         </div>
 
-        <!-- 조별 달성 현황 요약 표 -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">조별 달성 현황 요약</div>
@@ -2598,7 +2635,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
           </div>
         </div>
 
-        <!-- 2027년 1월~12월 월별 추이 SVG 막대+라인 그래프 -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">2027년 월별 성경읽기 참여율 추이</div>
@@ -2621,7 +2657,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
           </svg>
         </div>
 
-        <!-- 명예의 전당: 100% 달성 -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">100% 달성 명예의 전당</div>
@@ -2636,7 +2671,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
           </div>
         </div>
 
-        <!-- 명예의 전당: 90% 이상 -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">90% 이상 달성 명단</div>
@@ -2651,7 +2685,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
           </div>
         </div>
 
-        <!-- 개별 참여율 전체 현황 -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -2711,9 +2744,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       `;
     }
 
-    // =========================================================================
-    // 기록 초기화 모달 제어 (커스텀)
-    // =========================================================================
     function openResetModal() {
       document.getElementById('resetModal').classList.remove('hidden');
     }
@@ -2734,9 +2764,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       showToast('모든 체크 기록이 초기화되었습니다 (0%)');
     }
 
-    // =========================================================================
-    // 전체 통계 탭 -> 개별 참여율 전체 현황 필터/정렬 제어
-    // =========================================================================
     function onIndivSearchInput(val) {
       state.indivSearch = val;
       renderStatsTab();
@@ -2757,9 +2784,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       renderStatsTab();
     }
 
-    // =========================================================================
-    // 개인 참여율 상세 모달
-    // =========================================================================
     function openMemberDetailModal(memberId) {
       const m = state.members.find(x => x.id === memberId);
       if (!m) return;
@@ -2828,9 +2852,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       if (e.target.id === 'memberDetailModal') closeMemberDetailModal();
     }
 
-    // =========================================================================
-    // 조원 추가 / 수정 / 삭제 모달
-    // =========================================================================
     function openAddMemberModal() {
       state.formMode = 'add';
       state.formMemberId = null;
@@ -2979,9 +3000,11 @@ create policy "Allow delete members" on public.members for delete to anon using 
 
       try {
         if (state.formMode === 'add') {
-          const created = await DataService.addMember(payload);
+          const groupMembers = state.members.filter(m => Number(m.group_no) === Number(state.formGroup));
+          const maxOrder = groupMembers.reduce((max, m) => Math.max(max, m.sort_order != null && m.sort_order < 9999 ? Number(m.sort_order) : 0), groupMembers.length);
+          const created = await DataService.addMember({ ...payload, sort_order: maxOrder + 1 });
           state.members.push(created);
-          state.members.sort((a, b) => Number(a.group_no) - Number(b.group_no) || Number(a.id) - Number(b.id));
+          sortMembersList(state.members);
           closeMemberFormModal();
           renderActiveTab();
           showToast(`${created.name}님이 ${created.group_no}조에 추가되었습니다`);
@@ -2989,7 +3012,7 @@ create policy "Allow delete members" on public.members for delete to anon using 
           const updated = await DataService.updateMember(state.formMemberId, payload);
           const idx = state.members.findIndex(m => m.id === state.formMemberId);
           if (idx !== -1) state.members[idx] = updated;
-          state.members.sort((a, b) => Number(a.group_no) - Number(b.group_no) || Number(a.id) - Number(b.id));
+          sortMembersList(state.members);
           closeMemberFormModal();
           renderActiveTab();
           showToast('정보가 수정되었습니다');
@@ -3049,9 +3072,6 @@ create policy "Allow delete members" on public.members for delete to anon using 
       }
     }
 
-    // =========================================================================
-    // 앱 시작 및 스마트 오류 안내 (42501 SQL 권한 복사 카드 포함)
-    // =========================================================================
     function copyFixSql() {
       const fallbackCopy = () => {
         const ta = document.createElement('textarea');
@@ -3097,7 +3117,7 @@ create policy "Allow delete members" on public.members for delete to anon using 
 
       try {
         const { members, logs } = await DataService.loadAll();
-        state.members = members;
+        state.members = sortMembersList(members);
         state.logSet = new Set(logs.map(l => logKey(l.member_id, l.read_date)));
         state.loading = false;
         renderActiveTab();
